@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eversolo Voice Style Studio — Profile Designer & DSP Guide</title>
+  <title>Eversolo Voice Style Studio — Gear-Aware Tuning &amp; Ear-Guard</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono for Hi-Fi OLED readouts -->
@@ -38,7 +38,7 @@
   </script>
 
   <style>
-    /* Custom Hi-Fi Slider Styling for tactile feel on both mouse & touch */
+    /* Tactile Hi-Fi slider styling for mouse and touch */
     input[type="range"].hifi-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -65,7 +65,7 @@
 
     input[type="range"].hifi-slider::-webkit-slider-thumb:hover,
     input[type="range"].hifi-slider:active::-webkit-slider-thumb {
-      transform: scale(1.15);
+      transform: scale(1.14);
       box-shadow: 0 0 16px rgba(245, 185, 66, 0.75);
     }
 
@@ -79,10 +79,10 @@
       cursor: pointer;
     }
 
-    /* Subtle scrollbar styling */
+    /* Subtle dark scrollbars */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
       background: #0B0D11;
@@ -104,7 +104,6 @@
       <!-- Brand Title -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400/20 to-gold-600/10 border border-gold-500/40 flex items-center justify-center shrink-0">
-          <!-- Waveform / Hi-Fi Dial SVG -->
           <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 12h3l2-6 4 12 3-8 2 4 2-2h4" />
           </svg>
@@ -114,75 +113,154 @@
             <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white">Eversolo Voice Style Studio</h1>
             <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">v1.6.40</span>
           </div>
-          <p class="text-xs text-slate-400">Interactive Tonal Shaper, Per-Output Manager &amp; DSP Guide</p>
+          <p class="text-xs text-slate-400">Headphone-Aware Voice Style Calculator &amp; Ear-Guard Protection</p>
         </div>
       </div>
 
-      <!-- Main Navigation Tabs -->
+      <!-- Main Navigation Tabs (Clean 2-Tab Stateless Flow) -->
       <nav class="flex items-center bg-chassis p-1 rounded-xl border border-slate-800 self-start sm:self-auto w-full sm:w-auto">
-        <button id="tab-studio" onclick="switchTab('studio')" class="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all bg-panel text-gold-400 shadow-sm border border-slate-700/60">
-          Profile Studio
+        <button id="tab-studio" type="button" onclick="switchTab('studio')" class="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all bg-panel text-gold-400 shadow-sm border border-slate-700/60">
+          Voice Style Studio
         </button>
-        <button id="tab-saved" onclick="switchTab('saved')" class="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-white">
-          Saved <span id="saved-count-badge" class="ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-slate-800 text-slate-300">0</span>
-        </button>
-        <button id="tab-guide" onclick="switchTab('guide')" class="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-white">
+        <button id="tab-guide" type="button" onclick="switchTab('guide')" class="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-white">
           Tips &amp; Guide
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content Area -->
+  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ========================================================= -->
-    <!-- VIEW 1: PROFILE STUDIO                                    -->
+    <!-- VIEW 1: VOICE STYLE STUDIO                                -->
     <!-- ========================================================= -->
     <section id="view-studio" class="space-y-6">
 
-      <!-- Output Port, DSP Mode, Range & Manual Gain Control Bar -->
-      <div class="bg-chassis border border-slate-800/90 rounded-2xl p-4 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- Per-Output Port Selector -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <!-- STEP 1 & 2: HEADPHONE / GEAR COMPENSATION + EAR-GUARD PROTECTION -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Headphone / IEM Signature Selector -->
+        <div class="lg:col-span-7 bg-chassis border border-indigo-500/30 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-300">Step 1 &bull; Acoustic Baseline</span>
+              <h2 class="text-sm sm:text-base font-semibold text-white">Select Your Headphones, IEMs, or Speakers</h2>
+            </div>
+            <!-- Auto-Compensate Toggle -->
+            <button id="gear-comp-btn" type="button" onclick="toggleGearCompensation()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-indigo-500/20 text-indigo-300 border-indigo-400/50">
+              Compensate Gear: ON
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <select id="gear-select" onchange="selectGear(this.value)" class="flex-1 bg-obsidian border border-slate-700 focus:border-indigo-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none cursor-pointer">
+              <!-- Populated by JavaScript -->
+            </select>
+            <div class="inline-flex bg-obsidian p-1 rounded-xl border border-slate-800 shrink-0 self-start sm:self-auto">
+              <button type="button" data-strength="0.5" onclick="setCompStrength(0.5)" class="comp-strength-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition-all">
+                50% Blend
+              </button>
+              <button type="button" data-strength="1.0" onclick="setCompStrength(1.0)" class="comp-strength-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-all">
+                100% Match
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Gear Character Readout -->
+          <div id="gear-info-box" class="bg-obsidian/70 border border-slate-800/90 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="gear-type-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">IEM</span>
+                <span id="gear-signature-label" class="text-xs font-medium text-slate-200">Natural rock mids, punchy 10mm LCP bass</span>
+              </div>
+              <p id="gear-comp-note" class="text-[11px] text-slate-400 leading-snug">Compensation gently accounts for this gear's native peaks &amp; dips before applying your Voice Style preset.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ear & Fatigue Protection Panel -->
+        <div class="lg:col-span-5 bg-chassis border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Step 2 &bull; Ear &amp; Fatigue Protection</span>
+              <h2 class="text-sm sm:text-base font-semibold text-white">Ear-Guard Safety Layer</h2>
+            </div>
+            <span id="fatigue-risk-badge" class="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+              Fatigue: Low
+            </span>
+          </div>
+
+          <!-- Protection Level Pills -->
+          <div class="grid grid-cols-3 gap-1.5 bg-obsidian p-1 rounded-xl border border-slate-800">
+            <button type="button" data-eglevel="off" onclick="setEarGuardLevel('off')" class="eg-level-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+              Off
+            </button>
+            <button type="button" data-eglevel="gentle" onclick="setEarGuardLevel('gentle')" class="eg-level-btn py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition-all">
+              Gentle
+            </button>
+            <button type="button" data-eglevel="strict" onclick="setEarGuardLevel('strict')" class="eg-level-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+              Strict
+            </button>
+          </div>
+
+          <!-- Sensitive Band Selector -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label for="earguard-zone-select" class="text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Protected Zone:</label>
+            <select id="earguard-zone-select" onchange="setEarGuardZone(this.value)" class="flex-1 bg-obsidian border border-slate-700 focus:border-emerald-400 text-xs text-emerald-300 rounded-xl px-3 py-1.5 outline-none cursor-pointer">
+              <option value="dual" selected>Dual Zones (7–8.5 kHz &amp; 14–17 kHz)</option>
+              <option value="7.8k">Sibilance / Ringing (7–8.5 kHz)</option>
+              <option value="15.7k">Upper Air / High-Pitch (14–17 kHz)</option>
+            </select>
+          </div>
+
+          <p id="earguard-status-note" class="text-[11px] text-slate-400 leading-snug">
+            <strong>Gentle active:</strong> Smooths combined gear + preset treble peaks in the 7–8.5 kHz and 14–17 kHz fatigue zones for multi-hour comfort.
+          </p>
+        </div>
+      </div>
+
+      <!-- EVERSOLO HARDWARE HEADER BAR (Output, Mode, Range, Manual Gain) -->
+      <div class="bg-chassis border border-slate-800/90 rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <!-- Output Port Selector -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
             <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Output:</span>
             <div class="flex flex-wrap gap-1.5" id="port-selector">
-              <button data-port="BAL-XLR" onclick="selectOutputPort('BAL-XLR')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-gold-500/15 text-gold-400 border-gold-500/40">
+              <button type="button" data-port="BAL-XLR" onclick="selectOutputPort('BAL-XLR')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-gold-500/15 text-gold-400 border-gold-500/40">
                 BAL-XLR
               </button>
-              <button data-port="RCA" onclick="selectOutputPort('RCA')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
+              <button type="button" data-port="RCA" onclick="selectOutputPort('RCA')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
                 RCA
               </button>
-              <button data-port="USB Audio" onclick="selectOutputPort('USB Audio')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
+              <button type="button" data-port="USB Audio" onclick="selectOutputPort('USB Audio')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
                 USB Audio
               </button>
-              <button data-port="Optical / Coax" onclick="selectOutputPort('Optical / Coax')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
+              <button type="button" data-port="Optical / Coax" onclick="selectOutputPort('Optical / Coax')" class="port-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-800 hover:text-slate-200">
                 Optical / Coax
               </button>
             </div>
           </div>
 
-          <!-- DSP Mode Toggle (Compatible vs Replace) -->
+          <!-- DSP Mode Toggle -->
           <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800/70">
             <div class="text-right">
               <div class="text-xs font-medium text-slate-200">Mode</div>
-              <div id="dsp-mode-hint" class="text-[11px] text-slate-400">Blends with DSP chain (watch headroom)</div>
+              <div id="dsp-mode-hint" class="text-[11px] text-slate-400">Stacks with PEQ (great for narrow tinnitus notches)</div>
             </div>
             <div class="inline-flex bg-obsidian p-1 rounded-xl border border-slate-800 shrink-0">
-              <button id="mode-compatible" onclick="setDspMode('Compatible')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-vuCyan/15 text-vuCyan border border-vuCyan/30 transition-all">
+              <button id="mode-compatible" type="button" onclick="setDspMode('Compatible')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-vuCyan/15 text-vuCyan border border-vuCyan/30 transition-all">
                 Compatible
               </button>
-              <button id="mode-replace" onclick="setDspMode('Replace')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+              <button id="mode-replace" type="button" onclick="setDspMode('Replace')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
                 Replace
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Secondary Hardware Controls: Range & Manual Gain (matches Eversolo UI) -->
+        <!-- Range & Manual Gain Row -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
-          <!-- Range Selector -->
           <div class="flex items-center gap-2.5">
             <label for="range-select" class="text-xs font-mono uppercase tracking-wider text-slate-400">Range:</label>
             <select id="range-select" onchange="setSliderRange(this.value)" class="bg-obsidian border border-slate-700 focus:border-gold-500 text-xs font-mono text-gold-400 rounded-lg px-3 py-1.5 outline-none cursor-pointer">
@@ -193,10 +271,9 @@
               <option value="25">±25</option>
               <option value="10">±10</option>
             </select>
-            <span class="text-[11px] text-slate-500 hidden md:inline">Everyday sweet spot: ±5 to ±20 • Realistic max: ±40</span>
+            <span class="text-[11px] text-slate-500 hidden md:inline">Everyday sweet spot: ±5 to ±20 &bull; Hard cap: ±40</span>
           </div>
 
-          <!-- Manual Gain Control -->
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Manual gain:</span>
             <div class="inline-flex items-center bg-obsidian border border-slate-700 rounded-lg overflow-hidden">
@@ -204,92 +281,124 @@
               <span id="manual-gain-readout" class="px-3 py-1 font-mono text-xs font-semibold text-white min-w-[78px] text-center">-3.00 dB</span>
               <button type="button" onclick="adjustManualGain(0.5)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-800 font-mono text-xs transition-colors" aria-label="Increase manual gain">+</button>
             </div>
-            <button type="button" onclick="autoSetManualGain()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-panel hover:bg-slate-800 text-vuCyan border border-slate-700 transition-colors" title="Automatically set safe headroom based on your highest boost">
+            <button type="button" onclick="autoSetManualGain()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-panel hover:bg-slate-800 text-vuCyan border border-slate-700 transition-colors" title="Calculate safe preamp headroom from your current boosts">
               Auto Safe
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Visualizer & Quick Presets Grid -->
+      <!-- VISUALIZER + CURATED PRESETS GRID -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- Left / Top: Live Frequency Curve Visualizer -->
+        <!-- Left: Multi-Layer Frequency Visualizer -->
         <div class="lg:col-span-8 bg-chassis border border-slate-800/90 rounded-2xl p-4 sm:p-5 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold text-white flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-                Estimated Tonal Response Curve
+                Gear + Voice Style Response Visualizer
               </h2>
-              <p class="text-xs text-slate-400 mt-0.5">Visualizes how your 10 Voice Style traits shape the 20Hz – 20kHz spectrum</p>
+              <p class="text-xs text-slate-400 mt-0.5">Compare your gear's native signature against the resulting sound after Voice Style &amp; Ear-Guard</p>
             </div>
             <div class="flex items-center gap-2">
-              <button id="ab-toggle-btn" onclick="toggleBypass()" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-panel text-slate-300 hover:text-white hover:border-slate-500 transition-all">
+              <button id="ab-toggle-btn" type="button" onclick="toggleBypass()" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-panel text-slate-300 hover:text-white hover:border-slate-500 transition-all">
                 A/B: <span id="ab-label" class="text-gold-400 font-semibold">ACTIVE</span>
               </button>
-              <button onclick="resetSliders()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-panel text-slate-300 hover:text-white hover:border-slate-500 transition-all">
+              <button type="button" onclick="resetSliders()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-panel text-slate-300 hover:text-white hover:border-slate-500 transition-all">
                 Flat Reset
               </button>
             </div>
           </div>
 
-          <!-- Responsive Canvas Container -->
-          <div id="canvas-container" class="relative w-full h-56 sm:h-64 bg-obsidian rounded-xl border border-slate-800/80 overflow-hidden">
+          <!-- Curve Legend & Intensity Scaler -->
+          <div class="mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-obsidian/70 border border-slate-800/80 rounded-xl px-3 py-2">
+            <!-- Curve Legend -->
+            <div class="flex flex-wrap items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1.5 text-indigo-300">
+                <span class="w-3.5 h-0.5 border-t-2 border-dashed border-indigo-400 inline-block"></span>
+                Raw Gear
+              </span>
+              <span class="flex items-center gap-1.5 text-vuCyan">
+                <span class="w-3.5 h-0.5 bg-vuCyan/80 inline-block rounded"></span>
+                Eversolo DSP
+              </span>
+              <span class="flex items-center gap-1.5 text-gold-400 font-medium">
+                <span class="w-3.5 h-1 bg-gradient-to-r from-gold-400 to-emerald-400 inline-block rounded"></span>
+                Resulting Sound
+              </span>
+            </div>
+
+            <!-- Global Preset Intensity Scaler -->
+            <div class="flex items-center gap-2 min-w-[190px]">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Style Intensity:</span>
+              <input id="intensity-slider" type="range" min="25" max="140" step="5" value="100" oninput="handleIntensityScale(this.value)" class="hifi-slider flex-1" aria-label="Style intensity scale" />
+              <span id="intensity-readout" class="text-xs font-mono font-semibold text-gold-400 min-w-[38px] text-right">100%</span>
+            </div>
+          </div>
+
+          <!-- Responsive Canvas -->
+          <div id="canvas-container" class="relative w-full h-60 sm:h-72 bg-obsidian rounded-xl border border-slate-800/80 overflow-hidden">
             <canvas id="eq-canvas" class="block w-full h-full"></canvas>
-            <!-- Headroom Warning Pill (shown dynamically if boosts are very high) -->
+            <!-- Headroom Warning Pill -->
             <div id="headroom-warning" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-medium backdrop-blur-sm">
-              High boost detected — lower preamp gain to avoid clipping
+              Headroom notice
             </div>
           </div>
 
           <!-- Tonal Character Summary Bar -->
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-slate-400">Tonal Signature:</span>
-              <span id="signature-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
-                Neutral Reference
+              <span class="text-xs text-slate-400">Active Preset:</span>
+              <span id="active-preset-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">
+                Dewdrop Acoustic &amp; Live Drums
               </span>
-              <span id="peak-readout" class="text-xs font-mono text-slate-400">Peak: 0.0 dB</span>
+              <span id="signature-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+                Organic &amp; Airy
+              </span>
             </div>
-            <div class="flex items-center gap-2 w-full sm:w-auto">
-              <button onclick="copyCurrentProfile()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-medium bg-panel hover:bg-slate-800 text-slate-200 border border-slate-700 transition-all flex items-center justify-center gap-1.5">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copy Values
-              </button>
-              <button onclick="openSaveModal()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian shadow-lg shadow-gold-500/15 transition-all flex items-center justify-center gap-1.5">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                Save Profile
-              </button>
+            <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
+              <span id="peak-readout">DSP Peak: +0.0 dB</span>
             </div>
           </div>
         </div>
 
-        <!-- Right: Curated Audiophile Presets -->
+        <!-- Right: Curated Presets -->
         <div class="lg:col-span-4 bg-chassis border border-slate-800/90 rounded-2xl p-4 sm:p-5 flex flex-col">
-          <div class="mb-3">
-            <h2 class="text-sm font-semibold text-white">Curated Starting Presets</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Load a balanced baseline, then fine-tune to your ears</p>
+          <div class="mb-2.5">
+            <h2 class="text-sm font-semibold text-white">Curated Voice Styles <span id="preset-count-label" class="text-xs font-mono text-gold-400 ml-1">(21)</span></h2>
+            <p class="text-xs text-slate-400 mt-0.5">Auto-adapted to your selected gear &amp; Ear-Guard</p>
           </div>
-          <div id="presets-list" class="space-y-2 overflow-y-auto max-h-72 lg:max-h-[300px] pr-1">
+          <!-- Category Filter Pills -->
+          <div id="preset-categories" class="flex flex-wrap gap-1.5 mb-3">
+            <!-- Populated by JavaScript -->
+          </div>
+          <!-- Preset Cards -->
+          <div id="presets-list" class="space-y-2 overflow-y-auto max-h-72 lg:max-h-[340px] pr-1">
             <!-- Populated by JavaScript -->
           </div>
         </div>
       </div>
 
-      <!-- The 10 Voice Style Sliders Grid -->
+      <!-- STEP 3: THE 10 EVERSOLO VOICE STYLE SLIDERS -->
       <div class="bg-chassis border border-slate-800/90 rounded-2xl p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-gold-400">Step 3 &bull; Dial These Into Your Eversolo</span>
             <h2 class="text-base font-semibold text-white">10-Trait Voice Style Console</h2>
-            <p class="text-xs text-slate-400">Matches your Eversolo screen (<span id="range-subtitle">-40 to +40</span>). Tap any trait name to reset it to 0.</p>
+            <p class="text-xs text-slate-400">Exact slider order from your Eversolo screen (<span id="range-subtitle">-40 to +40</span>). Fine-tune manually or tap a trait name to zero it.</p>
           </div>
-          <span class="text-[11px] font-mono text-slate-400 bg-obsidian px-3 py-1.5 rounded-lg border border-slate-800 self-start sm:self-auto">
-            Output: <strong id="console-port-name" class="text-gold-400">BAL-XLR</strong>
-          </span>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <span id="console-gear-pill" class="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-3 py-1.5 rounded-lg border border-indigo-500/30">
+              Gear: Apos Rock Lobster IEM
+            </span>
+            <span class="text-[11px] font-mono text-slate-400 bg-obsidian px-3 py-1.5 rounded-lg border border-slate-800">
+              Output: <strong id="console-port-name" class="text-gold-400">BAL-XLR</strong>
+            </span>
+          </div>
         </div>
 
-        <div id="sliders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+        <div id="sliders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
           <!-- Populated dynamically by JavaScript -->
         </div>
       </div>
@@ -297,43 +406,16 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: SAVED PROFILES LIBRARY                            -->
-    <!-- ========================================================= -->
-    <section id="view-saved" class="hidden space-y-6">
-      <div class="bg-chassis border border-slate-800/90 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-lg font-semibold text-white">Your Saved Voice Style Profiles</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Stored locally in your browser. Load any profile back into the studio or copy values to enter on your Eversolo screen.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <select id="filter-port" onchange="renderSavedProfiles()" class="bg-obsidian border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-2 outline-none focus:border-gold-500">
-            <option value="ALL">All Output Ports</option>
-            <option value="BAL-XLR">BAL-XLR</option>
-            <option value="RCA">RCA</option>
-            <option value="USB Audio">USB Audio</option>
-            <option value="Optical / Coax">Optical / Coax</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="saved-profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 3: GUIDELINES, TIPS & TROUBLESHOOTER                 -->
+    <!-- VIEW 2: GUIDELINES, TIPS & TROUBLESHOOTER                 -->
     <!-- ========================================================= -->
     <section id="view-guide" class="hidden space-y-6">
 
       <!-- Interactive "Fix My Sound" Troubleshooter -->
       <div class="bg-gradient-to-br from-chassis to-panel border border-gold-500/30 rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-gold-400">Interactive Troubleshooter</span>
-            <h2 class="text-lg font-semibold text-white mt-0.5">What does your track need right now?</h2>
-            <p class="text-xs text-slate-400">Pick a common listening issue to get an instant Voice Style recipe you can load into the Studio.</p>
-          </div>
+        <div class="mb-4">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-gold-400">Interactive Troubleshooter</span>
+          <h2 class="text-lg font-semibold text-white mt-0.5">What does your track need right now?</h2>
+          <p class="text-xs text-slate-400">Pick a common listening issue to load an instant gear-aware Voice Style fix into the Studio.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4" id="troubleshooter-buttons">
@@ -346,99 +428,103 @@
             <p id="ts-explanation" class="text-xs text-slate-300 leading-relaxed"></p>
             <div id="ts-pills" class="flex flex-wrap gap-1.5 pt-1.5"></div>
           </div>
-          <button id="ts-apply-btn" class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian transition-all">
+          <button id="ts-apply-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian transition-all">
             Load Fix in Studio
           </button>
         </div>
       </div>
 
-      <!-- Guidelines & v1.6.40 Feature Mastery Cards -->
+      <!-- Guidelines & v1.6.40 Mastery Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-        <!-- Card 1: Golden Rules -->
-        <article class="bg-chassis border border-slate-800/90 rounded-2xl p-5 space-y-3">
+        <!-- Card 1: Why Compensate for Gear First? -->
+        <article class="bg-chassis border border-indigo-500/30 rounded-2xl p-5 space-y-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-mono text-sm font-bold">01</div>
-            <h3 class="text-base font-semibold text-white">Decoding the 10 Real Sliders</h3>
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center font-mono text-sm font-bold">01</div>
+            <h3 class="text-base font-semibold text-white">Why Account for Your Headphones First?</h3>
           </div>
           <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
             <li class="flex gap-2">
-              <span class="text-gold-400 font-bold">&bull;</span>
-              <span><strong>Bass extension vs. Bass texture:</strong> <em>Bass extension</em> adds deep sub-bass rumble, while <em>Bass texture</em> shapes mid-bass grip, punch, and kick-drum articulation.</span>
+              <span class="text-indigo-400 font-bold">&bull;</span>
+              <span><strong>Same sliders, totally different results:</strong> Boosting <em>Air (+28)</em> on a dark Sennheiser HD 650 sounds open and natural—doing the exact same boost on a bright Beyerdynamic DT 1990 Pro or HiFiMAN can turn cymbals glassy and fatiguing.</span>
             </li>
             <li class="flex gap-2">
-              <span class="text-gold-400 font-bold">&bull;</span>
-              <span><strong>Temperature vs. Thickness:</strong> <em>Temperature</em> tilts overall warmth/coolness across the spectrum; <em>Thickness</em> specifically adds lower-mid weight to guitars, baritone vocals, and pianos.</span>
+              <span class="text-indigo-400 font-bold">&bull;</span>
+              <span><strong>How Compensation works here:</strong> When <em>Compensate Gear</em> is ON, the app counter-balances your headphone's native traits first, then layers your chosen Voice Style preset on top, clamped cleanly inside your <strong>±40</strong> ceiling.</span>
             </li>
             <li class="flex gap-2">
-              <span class="text-gold-400 font-bold">&bull;</span>
-              <span><strong>Sibilance LF vs. Sibilance HF:</strong> Pull <em>Sibilance LF</em> down to tame harsh electric guitar bite or brass glare (~4.5–6.5 kHz); pull <em>Sibilance HF</em> down to smooth sharp "S/T" vocal hiss (~7–9.5 kHz).</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-gold-400 font-bold">&bull;</span>
-              <span><strong>Vocals vs. Female vocals:</strong> <em>Vocals</em> brings the core voice forward; <em>Female vocals</em> lifts upper-mid presence and shimmer without thickening the lower chest register.</span>
+              <span class="text-indigo-400 font-bold">&bull;</span>
+              <span><strong>50% Blend vs. 100% Match:</strong> Use <em>50% Blend</em> if you love your headphone's house sound and just want a gentle guardrail; use <em>100% Match</em> to normalize bright or warm gear closer to a true reference target.</span>
             </li>
           </ul>
         </article>
 
-        <!-- Card 2: Mode, Range & Manual Gain -->
-        <article class="bg-chassis border border-slate-800/90 rounded-2xl p-5 space-y-3">
+        <!-- Card 2: Ear-Guard & Tinnitus-Safe Listening -->
+        <article class="bg-chassis border border-emerald-500/30 rounded-2xl p-5 space-y-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-vuCyan/15 text-vuCyan flex items-center justify-center font-mono text-sm font-bold">02</div>
-            <h3 class="text-base font-semibold text-white">Manual Gain, Range &amp; DSP Mode</h3>
-          </div>
-          <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
-            <li class="flex gap-2">
-              <span class="text-vuCyan font-bold">&bull;</span>
-              <span><strong>Range (±40 Max):</strong> Setting the outer limit to <strong>±40</strong> gives you much finer finger control on the touchscreen and prevents over-cooked mixes. Aim for <strong>±5 to ±20</strong> for everyday tweaks and up to <strong>±35–40</strong> only for rescuing harsh masters.</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-vuCyan font-bold">&bull;</span>
-              <span><strong>Range (±100):</strong> Start with small moves of <strong>±10 to ±30</strong> on the ±100 scale. If you want finer finger control on the touchscreen, drop the Range dropdown to a smaller value.</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-vuCyan font-bold">&bull;</span>
-              <span><strong>Compatible vs. Replace Mode:</strong> Use <em>Replace</em> when you want Voice Style to cleanly take over from your PEQ. Use <em>Compatible</em> if you want it layered—just keep an eye on total boost + Manual gain.</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Card 3: PCM-to-DSD & evotune PRO -->
-        <article class="bg-chassis border border-slate-800/90 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-mono text-sm font-bold">03</div>
-            <h3 class="text-base font-semibold text-white">Exploring v1.6.40 DSP Upgrades</h3>
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-mono text-sm font-bold">02</div>
+            <h3 class="text-base font-semibold text-white">Ear-Guard &amp; Fatigue Protection Strategy</h3>
           </div>
           <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
             <li class="flex gap-2">
               <span class="text-emerald-400 font-bold">&bull;</span>
-              <span><strong>Global PCM-to-DSD Upsampling:</strong> Converts standard PCM tracks to DSD on the fly. Try it on acoustic jazz or bright 44.1kHz recordings—many listeners notice slightly smoother treble edges. Note: DSD native paths may bypass certain PCM DSP stages.</span>
+              <span><strong>Pair PEQ + Voice Style (Compatible Mode):</strong> Voice Style sliders are broad musical curves. For pinpoint tinnitus or ear-fatigue notches (e.g., a narrow high-Q cut at <strong>7.8 kHz</strong> or <strong>15.7 kHz</strong>), put those exact cuts in Eversolo's <strong>PEQ</strong>, then run Voice Style in <strong>Compatible Mode</strong> on top for quick flavor changes.</span>
             </li>
             <li class="flex gap-2">
               <span class="text-emerald-400 font-bold">&bull;</span>
-              <span><strong>evotune PRO Room Calibration:</strong> Always set a <em>Max Gain Limit</em> (around +3dB to +5dB) and restrict correction to below 300Hz–500Hz first. Trying to boost deep acoustic nulls wastes amp power and muddies bass.</span>
+              <span><strong>Gear-Aware Treble Capping:</strong> Ear-Guard checks your <em>resulting</em> treble curve (Headphone + Voice Style). If your headphone already has an 8 kHz peak, Strict mode pulls <em>Sibilance HF</em> down further automatically.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-emerald-400 font-bold">&bull;</span>
+              <span><strong>Volume discipline:</strong> Cutting harsh 5–9 kHz glare lets you enjoy fuller, smoother music at lower volumes without chasing clarity by cranking the dial.</span>
             </li>
           </ul>
         </article>
 
-        <!-- Card 4: Workflow & Gear Pairing Tips -->
+        <!-- Card 3: Decoding the 10 Sliders -->
         <article class="bg-chassis border border-slate-800/90 rounded-2xl p-5 space-y-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center font-mono text-sm font-bold">04</div>
-            <h3 class="text-base font-semibold text-white">Workflow &amp; Gear Pairing Tricks</h3>
+            <div class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-mono text-sm font-bold">03</div>
+            <h3 class="text-base font-semibold text-white">Decoding the 10 Eversolo Sliders</h3>
           </div>
           <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
             <li class="flex gap-2">
-              <span class="text-purple-400 font-bold">&bull;</span>
-              <span><strong>Metal &amp; Dense Rock Tip:</strong> Boost <em>Bass texture</em> (+20) and <em>Instrument transients</em> (+15) so double-kick drums and fast riffs stay razor-sharp, while nudging <em>Sibilance LF</em> (-15) and <em>Sibilance HF</em> (-20) to eliminate cymbal fatigue.</span>
+              <span class="text-gold-400 font-bold">&bull;</span>
+              <span><strong>Bass extension vs. Bass texture:</strong> <em>Bass extension</em> adds deep sub-bass rumble (~30–60 Hz), while <em>Bass texture</em> shapes mid-bass kick-drum snap and articulation (~80–130 Hz).</span>
             </li>
             <li class="flex gap-2">
-              <span class="text-purple-400 font-bold">&bull;</span>
-              <span><strong>Low-Impedance IEMs &amp; Low Volume:</strong> v1.6.40 improves 16-bit clarity at low volumes. For easy-to-drive 32-ohm IEMs, keep your amp on Low Gain and try a gentle <em>Late-Night</em> profile (+25 Bass extension, +15 Temperature, +20 Air).</span>
+              <span class="text-gold-400 font-bold">&bull;</span>
+              <span><strong>Temperature vs. Thickness:</strong> <em>Temperature</em> tilts overall warmth/coolness across the spectrum; <em>Thickness</em> specifically adds woody lower-mid body (~200–350 Hz) to guitars, pianos, and drum shells.</span>
             </li>
             <li class="flex gap-2">
-              <span class="text-purple-400 font-bold">&bull;</span>
-              <span><strong>Quick Lyrics &amp; Cross-Platform Jump:</strong> On Now Playing, tap the <strong>A</strong> icon then the magnifying glass for instant dynamic lyrics, or tap an artist/album detail page to jump between your NAS and Qobuz/TIDAL.</span>
+              <span class="text-gold-400 font-bold">&bull;</span>
+              <span><strong>Sibilance LF vs. Sibilance HF:</strong> Trim <em>Sibilance LF</em> to soften electric guitar bite and brass glare (~4.5–6.5 kHz); trim <em>Sibilance HF</em> to erase sharp "S/T" vocal hiss and cymbal sting (~7–9.5 kHz).</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-gold-400 font-bold">&bull;</span>
+              <span><strong>Transients + Air = "Dewdrop Decay":</strong> Pair positive <em>Instrument transients</em> and <em>Air</em> with negative <em>Sibilance LF/HF</em> so acoustic plucks and drum overheads sparkle naturally without metallic etch.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 4: Range, Manual Gain & v1.6.40 Extras -->
+        <article class="bg-chassis border border-slate-800/90 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-vuCyan/15 text-vuCyan flex items-center justify-center font-mono text-sm font-bold">04</div>
+            <h3 class="text-base font-semibold text-white">Range ±40, Manual Gain &amp; v1.6.40 Tips</h3>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-vuCyan font-bold">&bull;</span>
+              <span><strong>Why lock Range at ±40:</strong> Past ±40, overlapping Voice Style bands stack up and sound artificial. Keeping your ceiling at ±40 gives crisper touchscreen control and lets you run cleaner <strong>Manual gain</strong> (typically <strong>-2.5 dB to -4.0 dB</strong> instead of -10.00 dB).</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-vuCyan font-bold">&bull;</span>
+              <span><strong>Global PCM-to-DSD Upsampling:</strong> Try enabling it on 44.1 kHz acoustic or jazz albums to see if you prefer a slightly smoother digital filter presentation.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-vuCyan font-bold">&bull;</span>
+              <span><strong>evotune PRO Room Calibration:</strong> Restrict room correction to below 300–500 Hz first and cap Max Gain at +3 to +5 dB so you don't over-boost acoustic nulls.</span>
             </li>
           </ul>
         </article>
@@ -448,53 +534,17 @@
 
   </main>
 
-  <!-- Save Profile Modal (No browser alert/prompt) -->
-  <div id="save-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-chassis border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-semibold text-white">Save Voice Style Profile</h3>
-        <button onclick="closeSaveModal()" class="text-slate-400 hover:text-white p-1">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label for="profile-name-input" class="block text-xs font-medium text-slate-300 mb-1">Profile Name</label>
-          <input id="profile-name-input" type="text" placeholder="e.g., Rock Lobster Late Night" class="w-full bg-obsidian border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
-        </div>
-        <div>
-          <label for="profile-notes-input" class="block text-xs font-medium text-slate-300 mb-1">Listening Notes / Gear Pairing (Optional)</label>
-          <textarea id="profile-notes-input" rows="2" placeholder="e.g., Great for 90s grunge &amp; bright guitar mixes on XLR out" class="w-full bg-obsidian border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none resize-none"></textarea>
-        </div>
-        <div class="flex items-center justify-between text-xs bg-obsidian/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
-          <span class="text-slate-400">Assigned Output &amp; Mode:</span>
-          <span id="modal-port-summary" class="font-mono text-gold-400">BAL-XLR &bull; Compatible</span>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button onclick="closeSaveModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-panel border border-slate-700">
-          Cancel
-        </button>
-        <button onclick="confirmSaveProfile()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian transition-all">
-          Save to Library
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-panel border border-gold-500/40 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium">
       <span class="w-2 h-2 rounded-full bg-gold-400"></span>
-      <span id="toast-message">Action completed</span>
+      <span id="toast-message">Updated</span>
     </div>
   </div>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/70 py-4 text-center text-[11px] text-slate-500">
-    Eversolo Voice Style Studio &mdash; Companion Sound Profile Designer for Firmware v1.6.40+
+    Eversolo Voice Style Studio &mdash; Stateless Gear-Aware Tuning Companion for Firmware v1.6.40+
   </footer>
 
   <!-- ========================================================= -->
@@ -502,104 +552,325 @@
   <!-- ========================================================= -->
   <script>
     /**
-     * 2. CURATED AUDIOPHILE PRESETS (Calibrated to ±40 Sweet Spot Max)
+     * 1. THE 10 EVERSOLO VOICE STYLE TRAITS (Exact order & labels from Eversolo UI)
      */
-    const PRESETS = [
+    const VOICE_TRAITS = [
+      { id: 'temperature', name: 'Temperature', desc: 'Overall warm / cool tonal tilt across the mix', freq: 240, q: 0.75, weight: 0.85 },
+      { id: 'femaleVocals', name: 'Female vocals', desc: 'Upper-mid vocal presence, intimacy & shimmer', freq: 2800, q: 1.35, weight: 0.85 },
+      { id: 'bassExtension', name: 'Bass extension', desc: 'Deep sub-bass rumble & lowest octave reach', freq: 42, q: 0.9, weight: 1.0 },
+      { id: 'bassTexture', name: 'Bass texture', desc: 'Mid-bass punch, kick-drum grip & articulation', freq: 95, q: 1.25, weight: 0.95 },
+      { id: 'thickness', name: 'Thickness', desc: 'Lower-mid body, woody weight & guitar meat', freq: 220, q: 1.1, weight: 0.9 },
+      { id: 'vocals', name: 'Vocals', desc: 'Core vocal clarity & midrange forwardness', freq: 1250, q: 1.15, weight: 0.9 },
+      { id: 'sibilanceLF', name: 'Sibilance LF', desc: 'Lower treble bite, guitar edge & brass glare', freq: 5200, q: 1.8, weight: 0.95 },
+      { id: 'sibilanceHF', name: 'Sibilance HF', desc: 'Upper "S/T" vocal hiss & cymbal sting (7–9 kHz)', freq: 8000, q: 2.0, weight: 1.0 },
+      { id: 'instrumentTransients', name: 'Instrument transients', desc: 'Pick attack, snare snap & micro-dynamic speed', freq: 3800, q: 1.4, weight: 0.85 },
+      { id: 'air', name: 'Air', desc: 'Openness, room bloom & upper harmonic decay', freq: 14500, q: 0.85, weight: 0.95 },
+    ];
+
+    /**
+     * 2. HEADPHONE / IEM / SPEAKER ACOUSTIC PROFILES
+     * `native` represents the headphone's inherent sound signature on the same trait scale
+     * (+ means the headphone naturally emphasizes that band; - means it's naturally recessed).
+     * When Compensation is ON, we counter-balance `native` before layering the Voice Style preset.
+     */
+    const GEAR_PROFILES = [
+      // --- MY PERSONAL GEAR ---
       {
-        name: 'Flat Reference',
-        tag: 'Neutral',
-        desc: 'All 10 sliders at 0 for pure bit-perfect baseline comparison.',
-        recommendedGain: 0.0,
-        values: { temperature: 0, femaleVocals: 0, bassExtension: 0, bassTexture: 0, thickness: 0, vocals: 0, sibilanceLF: 0, sibilanceHF: 0, instrumentTransients: 0, air: 0 },
+        id: 'rock-lobster',
+        group: 'My Personal Gear',
+        name: 'Apos x Community Rock Lobster (32Ω LCP IEM)',
+        type: 'IEM',
+        summary: 'Natural rock mids, punchy 10mm LCP mid-bass, gentle sparkle, easy to drive.',
+        note: 'Slightly reins in mid-bass overlap when stacking warm presets and keeps 7–8 kHz cymbals silky.',
+        native: { temperature: 4, femaleVocals: 4, bassExtension: 8, bassTexture: 10, thickness: 6, vocals: 4, sibilanceLF: 4, sibilanceHF: 6, instrumentTransients: 6, air: 4 },
       },
       {
-        name: 'Dewdrop Acoustic & Live Drums',
-        tag: 'Organic',
-        desc: 'Real wooden body, tactile drumhead bloom, crisp pluck attack, and shimmering dewdrop decay without glare.',
-        recommendedGain: -3.5,
-        values: { temperature: 16, femaleVocals: 10, bassExtension: 12, bassTexture: 18, thickness: 14, vocals: 8, sibilanceLF: -12, sibilanceHF: -14, instrumentTransients: 24, air: 32 },
+        id: 'meze-strada',
+        group: 'My Personal Gear',
+        name: 'Meze Strada (50mm Closed-Back)',
+        type: 'Closed-Back',
+        summary: 'Spacious closed-back stage, forward expressive vocals, lively treble shine, controlled/leaner low end.',
+        note: 'Adds natural sub-bass weight and lower-mid body while softening the Strada\'s lively treble sheen for long sessions.',
+        native: { temperature: -4, femaleVocals: 10, bassExtension: -6, bassTexture: 6, thickness: -6, vocals: 10, sibilanceLF: 10, sibilanceHF: 12, instrumentTransients: 10, air: 12 },
       },
       {
-        name: 'Metal & Heavy Rock Grip',
-        tag: 'Punchy',
-        desc: 'Tightens double-kick drums, thickens distorted guitars, and tames harsh cymbals.',
-        recommendedGain: -3.5,
-        values: { temperature: 10, femaleVocals: 0, bassExtension: 15, bassTexture: 25, thickness: 20, vocals: 10, sibilanceLF: -15, sibilanceHF: -20, instrumentTransients: 20, air: 10 },
+        id: 'sundara-open',
+        group: 'My Personal Gear',
+        name: 'HiFiMAN Sundara (Open-Back Planar)',
+        type: 'Open Planar',
+        summary: 'Fast neutral-bright planar, crisp studio transients, clean mids, lighter deep sub-bass.',
+        note: 'Fills in bottom-octave sub-bass and lower-mid warmth while taking the sharp edge off planar treble.',
+        native: { temperature: -8, femaleVocals: 4, bassExtension: -10, bassTexture: 6, thickness: -8, vocals: 4, sibilanceLF: 8, sibilanceHF: 14, instrumentTransients: 14, air: 14 },
       },
       {
-        name: 'Vinyl & Jazz Club Bloom',
-        tag: 'Velvet',
-        desc: 'Intimate upright bass resonance, rich brass & piano weight, and silky cymbals.',
-        recommendedGain: -3.5,
-        values: { temperature: 26, femaleVocals: 8, bassExtension: 14, bassTexture: 12, thickness: 22, vocals: 14, sibilanceLF: -18, sibilanceHF: -22, instrumentTransients: 6, air: 14 },
+        id: 'sundara-closed',
+        group: 'My Personal Gear',
+        name: 'HiFiMAN Sundara Closed-Back (Beechwood Planar)',
+        type: 'Closed Planar',
+        summary: 'Warmer fuller mid-bass than open Sundara, intimate forward mids, smoother upper air with brisk attack.',
+        note: 'Cleans up closed-cup lower-mid fullness and opens up upper-air bloom while keeping planar bass punchy.',
+        native: { temperature: 8, femaleVocals: 6, bassExtension: -4, bassTexture: 12, thickness: 10, vocals: 8, sibilanceLF: 6, sibilanceHF: 2, instrumentTransients: 8, air: -8 },
       },
       {
-        name: 'Holographic Live Stage',
-        tag: 'Spacious',
-        desc: 'Opens up concert hall depth, crisp micro-detail, and wide stereo ambience.',
-        recommendedGain: -3.0,
-        values: { temperature: -4, femaleVocals: 12, bassExtension: 16, bassTexture: 14, thickness: -6, vocals: 6, sibilanceLF: -6, sibilanceHF: -8, instrumentTransients: 22, air: 34 },
+        id: 'lz-a7-black',
+        group: 'My Personal Gear',
+        name: 'LZ A7 IEM (Black Filters / Black Tips)',
+        type: 'Hybrid IEM',
+        summary: '7-driver hybrid (DD+BA+Piezo): tight sub-bass tilt, clear prominent mids, crisp/airy piezoelectric treble.',
+        note: 'Adds lower-mid body and smooths piezoelectric upper-treble splashiness while preserving fast sub-bass texture.',
+        native: { temperature: -4, femaleVocals: 8, bassExtension: 10, bassTexture: 8, thickness: -6, vocals: 8, sibilanceLF: 8, sibilanceHF: 14, instrumentTransients: 12, air: 16 },
       },
       {
-        name: 'Classic 70s Rock & Crunch',
-        tag: 'Vintage',
-        desc: 'Fills out lean vintage masters with meaty guitar mids and snappy analog drums.',
-        recommendedGain: -3.5,
-        values: { temperature: 18, femaleVocals: 6, bassExtension: 12, bassTexture: 20, thickness: 24, vocals: 16, sibilanceLF: -14, sibilanceHF: -18, instrumentTransients: 14, air: 8 },
+        id: 'ht-724',
+        group: 'My Personal Gear',
+        name: '7.2.4 Home Theater Surround System',
+        type: '7.2.4 Atmos',
+        summary: 'Dual-subwoofer room gain, huge cinematic scale, relaxed living-room vocal distance, room reflections.',
+        note: 'Keeps dual-sub room bass tight, lifts vocal clarity across the room, and opens upper-air decay without room glare.',
+        native: { temperature: 6, femaleVocals: -4, bassExtension: 16, bassTexture: 10, thickness: 8, vocals: -4, sibilanceLF: 6, sibilanceHF: 4, instrumentTransients: 2, air: -4 },
+      },
+
+      // --- OTHER REFERENCE PROFILES ---
+      {
+        id: 'neutral-ref',
+        group: 'Other Reference Gear',
+        name: 'Neutral Reference (No Gear Coloration)',
+        type: 'Reference',
+        summary: 'Flat acoustic baseline — shows pure Voice Style presets with zero gear offset.',
+        note: 'Use this when you want raw preset values without headphone compensation.',
+        native: { temperature: 0, femaleVocals: 0, bassExtension: 0, bassTexture: 0, thickness: 0, vocals: 0, sibilanceLF: 0, sibilanceHF: 0, instrumentTransients: 0, air: 0 },
       },
       {
-        name: 'Warm Analog Tube',
-        tag: 'Lush',
-        desc: 'Rich temperature and lower-mid body with relaxed upper treble for long sessions.',
-        recommendedGain: -3.5,
-        values: { temperature: 30, femaleVocals: 5, bassExtension: 15, bassTexture: 10, thickness: 25, vocals: 10, sibilanceLF: -15, sibilanceHF: -25, instrumentTransients: -10, air: 5 },
+        id: 'hd650',
+        group: 'Other Reference Gear',
+        name: 'Sennheiser HD 650 / HD 6XX',
+        type: 'Open-Back',
+        summary: 'Lush warm mids, smooth relaxed treble, rolled-off deep sub-bass.',
+        note: 'Adds back sub-bass extension & upper-air sparkle while trimming excess thickness so warm presets stay clean.',
+        native: { temperature: 16, femaleVocals: 6, bassExtension: -18, bassTexture: 8, thickness: 14, vocals: 12, sibilanceLF: -8, sibilanceHF: -12, instrumentTransients: -6, air: -14 },
       },
       {
-        name: 'Deep Sub & Electronic Groove',
-        tag: 'Sub-Bass',
-        desc: 'Subterranean low-end reach with tight synth transients and clean mids.',
-        recommendedGain: -4.0,
-        values: { temperature: 6, femaleVocals: 4, bassExtension: 34, bassTexture: 22, thickness: -4, vocals: 0, sibilanceLF: -10, sibilanceHF: -8, instrumentTransients: 18, air: 20 },
+        id: 'hd600',
+        group: 'Other Reference Gear',
+        name: 'Sennheiser HD 600',
+        type: 'Open-Back',
+        summary: 'Reference timbre, intimate vocal presence, light sub-bass, slight 3–4 kHz forwardness.',
+        note: 'Fills in the bottom octave and softens upper-mid shout on aggressive rock/metal masters.',
+        native: { temperature: 4, femaleVocals: 12, bassExtension: -20, bassTexture: 2, thickness: 2, vocals: 10, sibilanceLF: 4, sibilanceHF: -4, instrumentTransients: 4, air: -8 },
       },
       {
-        name: 'Orchestral & Cinema Scale',
-        tag: 'Grand',
-        desc: 'Sweeping low-end weight, lush string section body, and airy concert hall decay.',
-        recommendedGain: -3.5,
-        values: { temperature: 12, femaleVocals: 14, bassExtension: 24, bassTexture: 10, thickness: 16, vocals: 4, sibilanceLF: -8, sibilanceHF: -10, instrumentTransients: 16, air: 28 },
+        id: 'hifiman-xs',
+        group: 'Other Reference Gear',
+        name: 'HiFiMAN Edition XS / Ananda / Arya',
+        type: 'Planar',
+        summary: 'Deep linear sub-bass, expansive air, recessed 1.5–2 kHz mids, bright 7–12 kHz energy.',
+        note: 'Warms up lean lower-mids, brings vocals forward, and tames planar treble glare automatically.',
+        native: { temperature: -12, femaleVocals: -6, bassExtension: 6, bassTexture: 4, thickness: -12, vocals: -10, sibilanceLF: 10, sibilanceHF: 18, instrumentTransients: 14, air: 18 },
       },
       {
-        name: 'Late-Night Low Volume',
-        tag: 'Loudness',
-        desc: 'Gentle sub-bass & air lift so quiet listening stays full and engaging.',
-        recommendedGain: -3.5,
-        values: { temperature: 15, femaleVocals: 10, bassExtension: 30, bassTexture: 15, thickness: 10, vocals: 10, sibilanceLF: -5, sibilanceHF: -10, instrumentTransients: 10, air: 20 },
+        id: 'dt1990',
+        group: 'Other Reference Gear',
+        name: 'Beyerdynamic DT 1990 Pro / DT 990',
+        type: 'Open-Back',
+        summary: 'Punchy dynamic bass, fast studio transients, famous sharp 8 kHz treble spike.',
+        note: 'Heavily counter-balances the 8 kHz sibilance peak so airy presets sound liquid instead of piercing.',
+        native: { temperature: -6, femaleVocals: 4, bassExtension: 4, bassTexture: 12, thickness: -4, vocals: -4, sibilanceLF: 12, sibilanceHF: 28, instrumentTransients: 14, air: 14 },
       },
       {
-        name: 'Vocal & Acoustic Intimacy',
-        tag: 'Vocals',
-        desc: 'Spotlights singers, acoustic guitar plucks, and airy studio decay.',
-        recommendedGain: -3.0,
-        values: { temperature: 10, femaleVocals: 25, bassExtension: -5, bassTexture: 10, thickness: 10, vocals: 25, sibilanceLF: -10, sibilanceHF: -15, instrumentTransients: 15, air: 25 },
+        id: 'focal-clear',
+        group: 'Other Reference Gear',
+        name: 'Focal Clear MG / Elex / Utopia',
+        type: 'Open-Back',
+        summary: 'Explosive mid-bass punch, forward dynamic snap, slightly metallic 6 kHz edge.',
+        note: 'Preserves Focal dynamics while smoothing lower-treble metallic glare and deepening sub-bass.',
+        native: { temperature: 2, femaleVocals: 6, bassExtension: -6, bassTexture: 14, thickness: 4, vocals: 8, sibilanceLF: 12, sibilanceHF: 8, instrumentTransients: 12, air: -2 },
       },
       {
-        name: 'Analytical Studio Detail',
-        tag: 'Crisp',
-        desc: 'Trims lower-mid bloom for ultra-tight bass, fast attack, and revealing clarity.',
-        recommendedGain: -2.5,
-        values: { temperature: -12, femaleVocals: 10, bassExtension: 6, bassTexture: 18, thickness: -16, vocals: 8, sibilanceLF: -4, sibilanceHF: -6, instrumentTransients: 20, air: 18 },
+        id: 'audeze-lcdx',
+        group: 'Other Reference Gear',
+        name: 'Audeze LCD-X / LCD-2C',
+        type: 'Planar',
+        summary: 'Effortless subterranean bass, dark relaxed upper-mids, rich lower-mid weight.',
+        note: 'Lifts upper-mid vocal clarity and open air so dark planar tunings breathe without losing slam.',
+        native: { temperature: 14, femaleVocals: -14, bassExtension: 12, bassTexture: 10, thickness: 12, vocals: -8, sibilanceLF: -10, sibilanceHF: -12, instrumentTransients: 4, air: -10 },
       },
       {
-        name: 'Tame Bright / Hot Masters',
-        tag: 'Smooth',
-        desc: 'Rescues fatiguing 80s/90s CDs or bright headphones without killing detail.',
-        recommendedGain: -2.5,
-        values: { temperature: 25, femaleVocals: -10, bassExtension: 15, bassTexture: 10, thickness: 15, vocals: 0, sibilanceLF: -30, sibilanceHF: -40, instrumentTransients: -10, air: -5 },
+        id: 'zmf-warm',
+        group: 'Other Reference Gear',
+        name: 'ZMF Aeolus / Atticus / Warm Dynamic',
+        type: 'Open-Back',
+        summary: 'Rich woody warmth, lush mid-bass bloom, forgiving laid-back treble.',
+        note: 'Keeps bass articulation crisp and opens up upper-air decay without over-thickening the mids.',
+        native: { temperature: 20, femaleVocals: 4, bassExtension: -6, bassTexture: 14, thickness: 18, vocals: 10, sibilanceLF: -12, sibilanceHF: -14, instrumentTransients: -6, air: -12 },
+      },
+      {
+        id: 'warm-speakers',
+        group: 'Other Reference Gear',
+        name: 'Warm Bookshelf / Floorstanding Speakers',
+        type: 'Speakers',
+        summary: 'Natural room bass reinforcement, smooth tweeter roll-off, rich lower-mid fullness.',
+        note: 'Prevents room-bass bloat while adding micro-transient snap and open upper-air shimmer.',
+        native: { temperature: 10, femaleVocals: 0, bassExtension: 6, bassTexture: 12, thickness: 12, vocals: 2, sibilanceLF: -4, sibilanceHF: -6, instrumentTransients: -4, air: -6 },
       },
     ];
 
     /**
-     * 3. INTERACTIVE "FIX MY SOUND" TROUBLESHOOTER RECIPES (±100 scale)
+     * 3. CURATED VOICE STYLE PRESETS (21 Profiles — Calibrated inside ±40)
+     */
+    const PRESET_CATEGORIES = ['All', 'Acoustic & Live', 'Rock & Metal', 'Fatigue-Free', 'Jazz & Spatial', 'Bass & Studio'];
+
+    const PRESETS = [
+      {
+        name: 'Dewdrop Acoustic & Live Drums',
+        category: 'Acoustic & Live',
+        tag: 'Organic',
+        desc: 'Real wooden body, tactile drumhead bloom, crisp pluck attack, and shimmering dewdrop decay without glare.',
+        values: { temperature: 14, femaleVocals: 10, bassExtension: 12, bassTexture: 16, thickness: 12, vocals: 8, sibilanceLF: -12, sibilanceHF: -14, instrumentTransients: 22, air: 28 },
+      },
+      {
+        name: 'Tinnitus-Friendly Warm Velvet',
+        category: 'Fatigue-Free',
+        tag: 'Ear-Safe',
+        desc: 'Deeply calms 7–9 kHz sibilance and 15 kHz+ upper-air edge while keeping music lush and engaging for hours.',
+        values: { temperature: 22, femaleVocals: 4, bassExtension: 14, bassTexture: 12, thickness: 16, vocals: 10, sibilanceLF: -22, sibilanceHF: -36, instrumentTransients: -6, air: -16 },
+      },
+      {
+        name: 'Silk Fatigue-Free Marathon',
+        category: 'Fatigue-Free',
+        tag: 'All-Day',
+        desc: 'Smooths harsh treble spikes without sounding dark—built for 3+ hour sessions with zero ear ring.',
+        values: { temperature: 12, femaleVocals: 6, bassExtension: 10, bassTexture: 10, thickness: 8, vocals: 8, sibilanceLF: -18, sibilanceHF: -28, instrumentTransients: 2, air: -6 },
+      },
+      {
+        name: 'Flat Reference',
+        category: 'Bass & Studio',
+        tag: 'Neutral',
+        desc: 'Zero target coloration (only applies Gear Compensation & Ear-Guard if enabled).',
+        values: { temperature: 0, femaleVocals: 0, bassExtension: 0, bassTexture: 0, thickness: 0, vocals: 0, sibilanceLF: 0, sibilanceHF: 0, instrumentTransients: 0, air: 0 },
+      },
+      {
+        name: 'Acoustic Fingerstyle & Wood',
+        category: 'Acoustic & Live',
+        tag: 'Strings',
+        desc: 'Highlights spruce guitar resonance, cello warmth, and delicate pick shimmer with zero metallic scrape.',
+        values: { temperature: 14, femaleVocals: 12, bassExtension: 6, bassTexture: 12, thickness: 16, vocals: 12, sibilanceLF: -16, sibilanceHF: -18, instrumentTransients: 20, air: 24 },
+      },
+      {
+        name: 'Live Drum Kit & Studio Room',
+        category: 'Acoustic & Live',
+        tag: 'Drums',
+        desc: 'Chest-thumping kick skin, snappy snare rimshots, resonant toms, and realistic overhead room bloom.',
+        values: { temperature: 10, femaleVocals: 0, bassExtension: 18, bassTexture: 26, thickness: 14, vocals: 4, sibilanceLF: -10, sibilanceHF: -14, instrumentTransients: 26, air: 22 },
+      },
+      {
+        name: 'Vocal & Acoustic Intimacy',
+        category: 'Acoustic & Live',
+        tag: 'Vocals',
+        desc: 'Spotlights singers, acoustic guitar plucks, and airy studio decay.',
+        values: { temperature: 10, femaleVocals: 22, bassExtension: -4, bassTexture: 10, thickness: 8, vocals: 22, sibilanceLF: -12, sibilanceHF: -16, instrumentTransients: 14, air: 22 },
+      },
+      {
+        name: 'Rock Lobster — Organic Grip',
+        category: 'Rock & Metal',
+        tag: 'Rock',
+        desc: 'Adds sub-bass weight and dewdrop air while keeping electric guitar mids punchy and fatigue-free.',
+        values: { temperature: 10, femaleVocals: 6, bassExtension: 18, bassTexture: 16, thickness: 8, vocals: 6, sibilanceLF: -14, sibilanceHF: -20, instrumentTransients: 14, air: 16 },
+      },
+      {
+        name: 'Metal & Heavy Rock Grip',
+        category: 'Rock & Metal',
+        tag: 'Punchy',
+        desc: 'Tightens double-kick drums, thickens distorted guitars, and tames harsh cymbals.',
+        values: { temperature: 10, femaleVocals: 0, bassExtension: 14, bassTexture: 24, thickness: 18, vocals: 10, sibilanceLF: -16, sibilanceHF: -22, instrumentTransients: 18, air: 10 },
+      },
+      {
+        name: 'Progressive Metal — Layered Clarity',
+        category: 'Rock & Metal',
+        tag: 'Complex',
+        desc: 'Separates dense polyrhythms, baritone guitars, and synths without mud or cymbal fatigue.',
+        values: { temperature: 4, femaleVocals: 8, bassExtension: 14, bassTexture: 22, thickness: 6, vocals: 12, sibilanceLF: -16, sibilanceHF: -22, instrumentTransients: 22, air: 14 },
+      },
+      {
+        name: 'Classic 70s Rock & Crunch',
+        category: 'Rock & Metal',
+        tag: 'Vintage',
+        desc: 'Fills out lean vintage masters with meaty guitar mids and snappy analog drums.',
+        values: { temperature: 18, femaleVocals: 6, bassExtension: 12, bassTexture: 20, thickness: 22, vocals: 16, sibilanceLF: -14, sibilanceHF: -18, instrumentTransients: 14, air: 8 },
+      },
+      {
+        name: 'Blues, Soul & Tube Guitar',
+        category: 'Rock & Metal',
+        tag: 'Soulful',
+        desc: 'Creamy lower-mid crunch, emotional vocal forwardness, and silky ride cymbals.',
+        values: { temperature: 22, femaleVocals: 12, bassExtension: 10, bassTexture: 16, thickness: 20, vocals: 18, sibilanceLF: -16, sibilanceHF: -20, instrumentTransients: 8, air: 10 },
+      },
+      {
+        name: 'Vinyl & Jazz Club Bloom',
+        category: 'Jazz & Spatial',
+        tag: 'Velvet',
+        desc: 'Intimate upright bass resonance, rich brass & piano weight, and silky cymbals.',
+        values: { temperature: 24, femaleVocals: 8, bassExtension: 14, bassTexture: 12, thickness: 20, vocals: 14, sibilanceLF: -18, sibilanceHF: -22, instrumentTransients: 6, air: 14 },
+      },
+      {
+        name: 'Holographic Live Stage',
+        category: 'Jazz & Spatial',
+        tag: 'Spacious',
+        desc: 'Opens up concert hall depth, crisp micro-detail, and wide stereo ambience.',
+        values: { temperature: -4, femaleVocals: 12, bassExtension: 14, bassTexture: 12, thickness: -6, vocals: 6, sibilanceLF: -8, sibilanceHF: -10, instrumentTransients: 20, air: 30 },
+      },
+      {
+        name: 'Orchestral & Cinema Scale',
+        category: 'Jazz & Spatial',
+        tag: 'Grand',
+        desc: 'Sweeping low-end weight, lush string section body, and airy concert hall decay.',
+        values: { temperature: 12, femaleVocals: 12, bassExtension: 22, bassTexture: 10, thickness: 16, vocals: 4, sibilanceLF: -8, sibilanceHF: -12, instrumentTransients: 16, air: 24 },
+      },
+      {
+        name: 'Ambient, Shoegaze & Soundscape',
+        category: 'Jazz & Spatial',
+        tag: 'Dreamy',
+        desc: 'Enveloping sub-bass cushion, wide dreamy reverb tails, and zero upper-treble etch.',
+        values: { temperature: 18, femaleVocals: 10, bassExtension: 24, bassTexture: 8, thickness: 14, vocals: -4, sibilanceLF: -16, sibilanceHF: -20, instrumentTransients: -4, air: 24 },
+      },
+      {
+        name: 'Warm Analog Tube',
+        category: 'Fatigue-Free',
+        tag: 'Lush',
+        desc: 'Rich temperature and lower-mid body with relaxed upper treble for long sessions.',
+        values: { temperature: 28, femaleVocals: 4, bassExtension: 14, bassTexture: 10, thickness: 24, vocals: 10, sibilanceLF: -16, sibilanceHF: -24, instrumentTransients: -10, air: 4 },
+      },
+      {
+        name: 'Late-Night Low Volume',
+        category: 'Fatigue-Free',
+        tag: 'Loudness',
+        desc: 'Gentle sub-bass & air lift so quiet listening stays full and engaging without cranking volume.',
+        values: { temperature: 14, femaleVocals: 8, bassExtension: 28, bassTexture: 14, thickness: 10, vocals: 10, sibilanceLF: -10, sibilanceHF: -16, instrumentTransients: 8, air: 14 },
+      },
+      {
+        name: 'Tame Bright / Hot Masters',
+        category: 'Fatigue-Free',
+        tag: 'Smooth',
+        desc: 'Rescues fatiguing 80s/90s CDs or hot mixes without killing musical detail.',
+        values: { temperature: 22, femaleVocals: -10, bassExtension: 14, bassTexture: 10, thickness: 14, vocals: 0, sibilanceLF: -28, sibilanceHF: -38, instrumentTransients: -10, air: -10 },
+      },
+      {
+        name: 'Deep Sub & Electronic Groove',
+        category: 'Bass & Studio',
+        tag: 'Sub-Bass',
+        desc: 'Subterranean low-end reach with tight synth transients and clean mids.',
+        values: { temperature: 6, femaleVocals: 4, bassExtension: 32, bassTexture: 20, thickness: -4, vocals: 0, sibilanceLF: -10, sibilanceHF: -12, instrumentTransients: 16, air: 18 },
+      },
+      {
+        name: 'Analytical Studio Detail',
+        category: 'Bass & Studio',
+        tag: 'Crisp',
+        desc: 'Trims lower-mid bloom for ultra-tight bass, fast attack, and revealing clarity.',
+        values: { temperature: -10, femaleVocals: 10, bassExtension: 6, bassTexture: 16, thickness: -14, vocals: 8, sibilanceLF: -6, sibilanceHF: -8, instrumentTransients: 18, air: 16 },
+      },
+    ];
+
+    /**
+     * 4. INTERACTIVE "FIX MY SOUND" TROUBLESHOOTER RECIPES (±40 scale)
      */
     const TROUBLESHOOTER = [
       {
@@ -607,44 +878,55 @@
         label: 'Vocals feel buried',
         title: 'Bring Vocals Forward Cleanly',
         explanation: 'Lift Vocals and Female vocals while slightly trimming Thickness so lower-mids don\'t mask the singer.',
-        values: { temperature: 0, femaleVocals: 20, bassExtension: 0, bassTexture: 10, thickness: -10, vocals: 30, sibilanceLF: -5, sibilanceHF: -10, instrumentTransients: 5, air: 10 },
+        values: { temperature: 0, femaleVocals: 18, bassExtension: 0, bassTexture: 8, thickness: -10, vocals: 26, sibilanceLF: -6, sibilanceHF: -12, instrumentTransients: 6, air: 10 },
       },
       {
         id: 'piercing-treble',
         label: 'Cymbals / "S" sounds sting',
-        title: 'De-Ess & Smooth Harsh Upper Treble',
-        explanation: 'Pull Sibilance LF and Sibilance HF down to remove glare and "S/T" sting, then add a touch of Temperature for warmth.',
-        values: { temperature: 20, femaleVocals: -10, bassExtension: 10, bassTexture: 0, thickness: 10, vocals: 0, sibilanceLF: -30, sibilanceHF: -40, instrumentTransients: -10, air: 0 },
+        title: 'De-Ess & Smooth Harsh Treble',
+        explanation: 'Pull Sibilance LF and Sibilance HF down to erase glare and "S/T" sting, then add a touch of Temperature for warmth.',
+        values: { temperature: 18, femaleVocals: -8, bassExtension: 10, bassTexture: 0, thickness: 10, vocals: 0, sibilanceLF: -26, sibilanceHF: -38, instrumentTransients: -10, air: -8 },
       },
       {
         id: 'muddy-bass',
         label: 'Bass feels boomy or muddy',
         title: 'Tighten & Define the Low End',
-        explanation: 'Trim Temperature and Thickness to clear out 200–400Hz mud, while boosting Bass texture and Instrument transients for crisp snap.',
-        values: { temperature: -15, femaleVocals: 5, bassExtension: -10, bassTexture: 25, thickness: -25, vocals: 10, sibilanceLF: 0, sibilanceHF: 0, instrumentTransients: 20, air: 10 },
+        explanation: 'Trim Temperature and Thickness to clear out 200–400 Hz mud, while boosting Bass texture and Instrument transients for crisp snap.',
+        values: { temperature: -14, femaleVocals: 6, bassExtension: -10, bassTexture: 22, thickness: -22, vocals: 10, sibilanceLF: -4, sibilanceHF: -6, instrumentTransients: 18, air: 10 },
       },
       {
         id: 'thin-sound',
         label: 'Mix sounds thin or sterile',
         title: 'Add Organic Weight & Body',
-        explanation: 'Combine Temperature, Thickness, and Bass extension for a fuller foundation while keeping Air slightly lifted.',
-        values: { temperature: 25, femaleVocals: 0, bassExtension: 25, bassTexture: 15, thickness: 30, vocals: 5, sibilanceLF: -10, sibilanceHF: -10, instrumentTransients: 0, air: 10 },
+        explanation: 'Combine Temperature, Thickness, and Bass extension for a fuller foundation while keeping Air gently open.',
+        values: { temperature: 22, femaleVocals: 0, bassExtension: 22, bassTexture: 14, thickness: 26, vocals: 6, sibilanceLF: -10, sibilanceHF: -12, instrumentTransients: 0, air: 10 },
       },
     ];
 
     /**
-     * 4. APPLICATION STATE
+     * 5. APPLICATION STATE (Purely Stateless In-Memory)
      */
-    const STORAGE_KEY = 'eversolo_voice_style_profiles_v2';
     let currentPort = 'BAL-XLR';
     let dspMode = 'Compatible';
     let sliderRange = 40;
     let manualGainDb = -3.0;
     let isBypassed = false;
-    let pendingDeleteId = null;
     let toastTimer = null;
 
-    // Store active slider state independently per output port (just like Eversolo hardware)
+    // Gear Compensation & Ear-Guard State
+    let selectedGearId = 'rock-lobster';
+    let gearCompEnabled = true;
+    let gearCompStrength = 1.0; // 0.5 or 1.0
+    let earGuardLevel = 'gentle'; // 'off' | 'gentle' | 'strict'
+    let earGuardZone = 'dual';    // '7.8k' | '15.7k' | 'dual'
+
+    // Active Preset & Intensity State
+    let activePresetCategory = 'All';
+    let activePresetName = 'Dewdrop Acoustic & Live Drums';
+    let baseTargetValues = { ...PRESETS[0].values }; // Target Voice Style before Gear Comp & Ear-Guard
+    let styleIntensityPct = 100;
+
+    // Final Eversolo Slider Values (per output port)
     const portStates = {
       'BAL-XLR': createFlatState(),
       'RCA': createFlatState(),
@@ -652,7 +934,8 @@
       'Optical / Coax': createFlatState(),
     };
 
-    let savedProfiles = loadSavedProfiles();
+    // Track compensation deltas per trait for subtle UI badges
+    let lastCompDeltas = createFlatState();
 
     function createFlatState() {
       const obj = {};
@@ -660,45 +943,127 @@
       return obj;
     }
 
-    function loadSavedProfiles() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (err) {
-        console.error('Could not load profiles from localStorage:', err);
-        return [];
-      }
-    }
-
-    function persistSavedProfiles() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProfiles));
-      } catch (err) {
-        console.error('Could not save profiles to localStorage:', err);
-        showToast('Storage unavailable in this browser context.');
-      }
-      updateSavedBadge();
+    function getSelectedGear() {
+      return GEAR_PROFILES.find((g) => g.id === selectedGearId) || GEAR_PROFILES[0];
     }
 
     /**
-     * 5. INITIALIZATION
+     * 6. CORE ENGINE: COMPUTE FINAL EVERSOLO SLIDERS
+     * Combines:
+     *   (1) Target Voice Style Preset * Style Intensity
+     *   (2) Headphone / Gear Compensation (-native * strength)
+     *   (3) Ear-Guard Safety Layer (caps/trims fatigue zones accounting for native headphone peaks)
+     * Clamps everything cleanly inside ±sliderRange.
+     */
+    function recomputeFromLayers(autoGain = true) {
+      const gear = getSelectedGear();
+      const factor = styleIntensityPct / 100;
+      const nextState = {};
+      const deltas = {};
+
+      VOICE_TRAITS.forEach((trait) => {
+        const id = trait.id;
+        const targetVal = Math.round((baseTargetValues[id] || 0) * factor);
+        const gearOffset = gearCompEnabled ? Math.round(-(gear.native[id] || 0) * gearCompStrength) : 0;
+        let combined = targetVal + gearOffset;
+        let earTrim = 0;
+
+        // Apply Ear-Guard Safety Layer based on combined acoustic output (gear.native + combined)
+        if (earGuardLevel !== 'off') {
+          const isStrict = earGuardLevel === 'strict';
+          const guard78 = earGuardZone === '7.8k' || earGuardZone === 'dual';
+          const guard157 = earGuardZone === '15.7k' || earGuardZone === 'dual';
+
+          if (guard78 && id === 'sibilanceHF') {
+            // Keep resulting 7-8.5kHz energy safely negative
+            const maxResulting = isStrict ? -28 : -14;
+            const maxAllowedSlider = maxResulting - (gear.native[id] || 0);
+            if (combined > maxAllowedSlider) {
+              earTrim = maxAllowedSlider - combined;
+              combined = maxAllowedSlider;
+            }
+          }
+
+          if (guard78 && id === 'sibilanceLF') {
+            const maxResulting = isStrict ? -18 : -10;
+            const maxAllowedSlider = maxResulting - (gear.native[id] || 0);
+            if (combined > maxAllowedSlider) {
+              earTrim = maxAllowedSlider - combined;
+              combined = maxAllowedSlider;
+            }
+          }
+
+          if (guard157 && id === 'air') {
+            const maxResulting = isStrict ? -10 : 12;
+            const maxAllowedSlider = maxResulting - (gear.native[id] || 0);
+            if (combined > maxAllowedSlider) {
+              earTrim = maxAllowedSlider - combined;
+              combined = maxAllowedSlider;
+            }
+          }
+
+          if (isStrict && id === 'instrumentTransients') {
+            const maxResulting = 6;
+            const maxAllowedSlider = maxResulting - (gear.native[id] || 0);
+            if (combined > maxAllowedSlider) {
+              earTrim = maxAllowedSlider - combined;
+              combined = maxAllowedSlider;
+            }
+          }
+        }
+
+        nextState[id] = Math.max(-sliderRange, Math.min(sliderRange, Math.round(combined)));
+        deltas[id] = gearOffset + earTrim;
+      });
+
+      portStates[currentPort] = nextState;
+      lastCompDeltas = deltas;
+
+      if (autoGain) {
+        autoSetManualGain(true);
+      }
+      syncUIFromState();
+    }
+
+    /**
+     * 7. INITIALIZATION
      */
     function initApp() {
+      populateGearDropdown();
       renderSliders();
+      renderPresetCategories();
       renderPresets();
       renderTroubleshooter();
-      renderSavedProfiles();
-      updateSavedBadge();
-      updateManualGainUI();
-      syncUIFromState();
+      updateGearUI();
+      updateEarGuardUI();
+      recomputeFromLayers(true);
       setupCanvasResize();
     }
 
+    function populateGearDropdown() {
+      const sel = document.getElementById('gear-select');
+      sel.innerHTML = '';
+
+      const groups = ['My Personal Gear', 'Other Reference Gear'];
+      groups.forEach((groupName) => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = groupName;
+        GEAR_PROFILES.filter((g) => g.group === groupName).forEach((gear) => {
+          const opt = document.createElement('option');
+          opt.value = gear.id;
+          opt.textContent = gear.name;
+          if (gear.id === selectedGearId) opt.selected = true;
+          optgroup.appendChild(opt);
+        });
+        sel.appendChild(optgroup);
+      });
+    }
+
     /**
-     * 6. TAB NAVIGATION
+     * 8. TAB NAVIGATION
      */
     function switchTab(tabName) {
-      ['studio', 'saved', 'guide'].forEach((t) => {
+      ['studio', 'guide'].forEach((t) => {
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tab-${t}`);
         if (t === tabName) {
@@ -712,13 +1077,100 @@
 
       if (tabName === 'studio') {
         requestAnimationFrame(drawCurve);
-      } else if (tabName === 'saved') {
-        renderSavedProfiles();
       }
     }
 
     /**
-     * 7. OUTPUT PORT & DSP MODE CONTROLS
+     * 9. GEAR COMPENSATION & EAR-GUARD CONTROLS
+     */
+    function selectGear(gearId) {
+      selectedGearId = gearId;
+      updateGearUI();
+      recomputeFromLayers(true);
+      const gear = getSelectedGear();
+      showToast(`Adapted Voice Style for ${gear.name}`);
+    }
+
+    function toggleGearCompensation() {
+      gearCompEnabled = !gearCompEnabled;
+      updateGearUI();
+      recomputeFromLayers(true);
+      showToast(gearCompEnabled ? 'Headphone compensation enabled' : 'Headphone compensation bypassed (raw preset)');
+    }
+
+    function setCompStrength(val) {
+      gearCompStrength = val;
+      if (!gearCompEnabled) gearCompEnabled = true;
+      updateGearUI();
+      recomputeFromLayers(true);
+    }
+
+    function updateGearUI() {
+      const gear = getSelectedGear();
+      document.getElementById('gear-type-badge').textContent = gear.type;
+      document.getElementById('gear-signature-label').textContent = gear.summary;
+      document.getElementById('gear-comp-note').textContent = gear.note;
+      document.getElementById('console-gear-pill').textContent = `Gear: ${gear.name.split(' (')[0]}`;
+
+      const btn = document.getElementById('gear-comp-btn');
+      if (gearCompEnabled) {
+        btn.textContent = 'Compensate Gear: ON';
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-indigo-500/20 text-indigo-300 border-indigo-400/50';
+      } else {
+        btn.textContent = 'Compensate Gear: OFF';
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium border transition-all bg-panel text-slate-400 border-slate-700 hover:text-white';
+      }
+
+      document.querySelectorAll('.comp-strength-btn').forEach((b) => {
+        const isMatch = parseFloat(b.dataset.strength) === gearCompStrength && gearCompEnabled;
+        b.className = isMatch
+          ? 'comp-strength-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-all'
+          : 'comp-strength-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition-all';
+      });
+    }
+
+    function setEarGuardLevel(level) {
+      earGuardLevel = level;
+      updateEarGuardUI();
+      recomputeFromLayers(true);
+      const labelMap = { off: 'Ear-Guard turned off', gentle: 'Gentle Ear-Guard active', strict: 'Strict Tinnitus / Fatigue protection active' };
+      showToast(labelMap[level]);
+    }
+
+    function setEarGuardZone(zone) {
+      earGuardZone = zone;
+      if (earGuardLevel === 'off') earGuardLevel = 'gentle';
+      updateEarGuardUI();
+      recomputeFromLayers(true);
+    }
+
+    function updateEarGuardUI() {
+      document.querySelectorAll('.eg-level-btn').forEach((b) => {
+        const active = b.dataset.eglevel === earGuardLevel;
+        if (active && earGuardLevel === 'strict') {
+          b.className = 'eg-level-btn py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 transition-all';
+        } else if (active && earGuardLevel === 'gentle') {
+          b.className = 'eg-level-btn py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition-all';
+        } else if (active) {
+          b.className = 'eg-level-btn py-1.5 rounded-lg text-xs font-medium bg-panel text-slate-200 border border-slate-700 transition-all';
+        } else {
+          b.className = 'eg-level-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
+        }
+      });
+
+      const noteEl = document.getElementById('earguard-status-note');
+      const zoneText = earGuardZone === 'dual' ? '7–8.5 kHz & 14–17 kHz' : (earGuardZone === '7.8k' ? '7–8.5 kHz' : '14–17 kHz');
+      if (earGuardLevel === 'off') {
+        noteEl.innerHTML = '<strong>Ear-Guard off:</strong> Showing unfiltered Voice Style values. Turn on Gentle or Strict for fatigue-free treble capping.';
+      } else if (earGuardLevel === 'gentle') {
+        noteEl.innerHTML = `<strong>Gentle active:</strong> Smooths combined gear + preset treble peaks in the ${zoneText} zone for multi-hour comfort.`;
+      } else {
+        noteEl.innerHTML = `<strong>Strict active:</strong> Deeply suppresses ${zoneText} peaks and softens sharp transients for sensitive ears or tinnitus relief.`;
+      }
+    }
+
+    /**
+     * 10. OUTPUT PORT, MODE, RANGE & MANUAL GAIN CONTROLS
      */
     function selectOutputPort(port) {
       currentPort = port;
@@ -731,7 +1183,7 @@
       });
       document.getElementById('console-port-name').textContent = port;
       syncUIFromState();
-      showToast(`Switched to ${port} output profile`);
+      showToast(`Viewing ${port} output slot`);
     }
 
     function setDspMode(mode) {
@@ -743,7 +1195,7 @@
       if (mode === 'Compatible') {
         compBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-vuCyan/15 text-vuCyan border border-vuCyan/30 transition-all';
         repBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
-        hint.textContent = 'Blends with DSP chain (watch headroom)';
+        hint.textContent = 'Stacks with PEQ (great for narrow tinnitus notches)';
       } else {
         repBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/15 text-gold-400 border border-gold-500/30 transition-all';
         compBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
@@ -752,19 +1204,11 @@
     }
 
     function setSliderRange(newRangeVal) {
-      sliderRange = parseInt(newRangeVal, 10) || 100;
+      sliderRange = parseInt(newRangeVal, 10) || 40;
       document.getElementById('range-subtitle').textContent = `-${sliderRange} to +${sliderRange}`;
-
-      // Clamp current port values to the newly selected range
-      const state = portStates[currentPort];
-      VOICE_TRAITS.forEach((trait) => {
-        if (state[trait.id] > sliderRange) state[trait.id] = sliderRange;
-        if (state[trait.id] < -sliderRange) state[trait.id] = -sliderRange;
-      });
-
       renderSliders();
-      syncUIFromState();
-      showToast(`Slider range set to ±${sliderRange}`);
+      recomputeFromLayers(true);
+      showToast(`Slider range cap set to ±${sliderRange}`);
     }
 
     function adjustManualGain(delta) {
@@ -773,33 +1217,39 @@
       updateTonalSummary();
     }
 
-    function autoSetManualGain() {
+    function autoSetManualGain(silent = false) {
       const peakDb = estimateMaxCurveBoostDb(portStates[currentPort]);
-      // Round up to nearest 0.5 dB with 0.5 dB safety margin
       const needed = peakDb > 0.2 ? -Math.min(12, Math.ceil((peakDb + 0.5) * 2) / 2) : 0;
       manualGainDb = needed;
       updateManualGainUI();
       updateTonalSummary();
-      showToast(`Manual gain set to ${manualGainDb.toFixed(2)} dB for clean headroom`);
+      if (!silent) {
+        showToast(`Manual gain set to ${manualGainDb.toFixed(2)} dB for clean headroom`);
+      }
     }
 
     function updateManualGainUI() {
       const el = document.getElementById('manual-gain-readout');
-      if (el) {
-        el.textContent = `${manualGainDb.toFixed(2)} dB`;
-      }
+      if (el) el.textContent = `${manualGainDb.toFixed(2)} dB`;
     }
 
     function toggleBypass() {
       isBypassed = !isBypassed;
       const label = document.getElementById('ab-label');
-      label.textContent = isBypassed ? 'BYPASSED (FLAT)' : 'ACTIVE';
+      label.textContent = isBypassed ? 'BYPASSED (RAW GEAR)' : 'ACTIVE';
       label.className = isBypassed ? 'text-slate-400 font-semibold' : 'text-gold-400 font-semibold';
       drawCurve();
     }
 
+    function handleIntensityScale(rawPct) {
+      styleIntensityPct = parseInt(rawPct, 10) || 100;
+      document.getElementById('intensity-readout').textContent = `${styleIntensityPct}%`;
+      if (isBypassed) toggleBypass();
+      recomputeFromLayers(true);
+    }
+
     /**
-     * 8. RENDER SLIDERS & PRESETS
+     * 11. RENDER SLIDERS & PRESETS
      */
     function renderSliders() {
       const container = document.getElementById('sliders-grid');
@@ -814,16 +1264,19 @@
         wrapper.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="resetSingleTrait('${trait.id}')" title="Tap to reset to 0" class="text-left group">
-              <div class="text-xs sm:text-sm font-medium text-slate-100 group-hover:text-gold-400 transition-colors">${trait.name}</div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-medium text-slate-100 group-hover:text-gold-400 transition-colors">${trait.name}</span>
+                <span id="delta-${trait.id}" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"></span>
+              </div>
               <div class="text-[11px] text-slate-400">${trait.desc}</div>
             </button>
             <span id="val-${trait.id}" class="font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-chassis border border-slate-800 min-w-[54px] text-center text-slate-300">
               0
             </span>
           </div>
-          <div class="pt-1 pb-0.5 flex items-center gap-2.5">
-            <button type="button" onclick="nudgeTrait('${trait.id}', -${stepSize})" class="w-7 h-7 rounded-full border border-slate-700 bg-chassis hover:border-gold-500/50 hover:text-gold-400 text-slate-300 flex items-center justify-center text-sm font-mono shrink-0 transition-colors" aria-label="Decrease ${trait.name}">-</button>
-            <div class="flex-1 flex flex-col gap-1">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="nudgeTrait('${trait.id}', -${stepSize})" class="w-8 h-8 rounded-full bg-panel hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm font-mono shrink-0 transition-colors" aria-label="Decrease ${trait.name}">-</button>
+            <div class="flex-1 space-y-1">
               <input
                 id="slider-${trait.id}"
                 type="range"
@@ -831,22 +1284,43 @@
                 max="${sliderRange}"
                 step="1"
                 value="0"
+                oninput="handleSliderChange('${trait.id}', this.value)"
                 class="hifi-slider"
                 aria-label="${trait.name}"
-                oninput="handleSliderChange('${trait.id}', this.value)"
               />
               <div class="flex justify-between text-[9px] font-mono text-slate-500 px-0.5 select-none">
                 <span>-${sliderRange}</span>
-                <span class="text-slate-600">-${halfRange}</span>
+                <span>-${halfRange}</span>
                 <span class="text-slate-400">0</span>
-                <span class="text-slate-600">+${halfRange}</span>
+                <span>+${halfRange}</span>
                 <span>+${sliderRange}</span>
               </div>
             </div>
-            <button type="button" onclick="nudgeTrait('${trait.id}', ${stepSize})" class="w-7 h-7 rounded-full border border-slate-700 bg-chassis hover:border-gold-500/50 hover:text-gold-400 text-slate-300 flex items-center justify-center text-sm font-mono shrink-0 transition-colors" aria-label="Increase ${trait.name}">+</button>
+            <button type="button" onclick="nudgeTrait('${trait.id}', ${stepSize})" class="w-8 h-8 rounded-full bg-panel hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm font-mono shrink-0 transition-colors" aria-label="Increase ${trait.name}">+</button>
           </div>
         `;
         container.appendChild(wrapper);
+      });
+    }
+
+    function renderPresetCategories() {
+      const container = document.getElementById('preset-categories');
+      container.innerHTML = '';
+
+      PRESET_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          activePresetCategory = cat;
+          renderPresetCategories();
+          renderPresets();
+        };
+        const isActive = activePresetCategory === cat;
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/40 transition-all'
+          : 'px-2.5 py-1 rounded-lg text-[10px] font-medium bg-obsidian text-slate-400 border border-slate-800 hover:text-slate-200 transition-all';
+        btn.textContent = cat;
+        container.appendChild(btn);
       });
     }
 
@@ -854,15 +1328,24 @@
       const container = document.getElementById('presets-list');
       container.innerHTML = '';
 
-      PRESETS.forEach((preset, idx) => {
+      const filtered = PRESETS
+        .map((preset, idx) => ({ preset, idx }))
+        .filter(({ preset }) => activePresetCategory === 'All' || preset.category === activePresetCategory);
+
+      document.getElementById('preset-count-label').textContent = `(${filtered.length})`;
+
+      filtered.forEach(({ preset, idx }) => {
+        const isSelected = preset.name === activePresetName;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => applyPreset(idx);
-        btn.className = 'w-full text-left p-3 rounded-xl bg-obsidian/70 hover:bg-panel border border-slate-800/80 hover:border-gold-500/40 transition-all group';
+        btn.className = isSelected
+          ? 'w-full text-left p-3 rounded-xl bg-gold-500/10 border border-gold-500/50 transition-all group'
+          : 'w-full text-left p-3 rounded-xl bg-obsidian/70 hover:bg-panel border border-slate-800/80 hover:border-gold-500/40 transition-all group';
         btn.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-100 group-hover:text-gold-400 transition-colors">${preset.name}</span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${preset.tag}</span>
+            <span class="text-xs font-semibold ${isSelected ? 'text-gold-400' : 'text-slate-100 group-hover:text-gold-400'} transition-colors">${preset.name}</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 shrink-0">${preset.tag}</span>
           </div>
           <p class="text-[11px] text-slate-400 mt-1 leading-snug">${preset.desc}</p>
         `;
@@ -870,11 +1353,25 @@
       });
     }
 
+    function applyPreset(index) {
+      const preset = PRESETS[index];
+      activePresetName = preset.name;
+      baseTargetValues = { ...preset.values };
+      styleIntensityPct = 100;
+      document.getElementById('intensity-slider').value = '100';
+      document.getElementById('intensity-readout').textContent = '100%';
+      if (isBypassed) toggleBypass();
+      renderPresets();
+      recomputeFromLayers(true);
+      showToast(`Loaded "${preset.name}"`);
+    }
+
     function handleSliderChange(traitId, rawVal) {
       const val = parseInt(rawVal, 10) || 0;
       portStates[currentPort][traitId] = val;
+      activePresetName = 'Custom Manual Tweak';
       if (isBypassed) toggleBypass();
-      updateTraitReadout(traitId, val);
+      updateTraitReadout(traitId, val, 0);
       updateTonalSummary();
       drawCurve();
     }
@@ -883,10 +1380,11 @@
       const current = portStates[currentPort][traitId] || 0;
       const next = Math.max(-sliderRange, Math.min(sliderRange, current + delta));
       portStates[currentPort][traitId] = next;
+      activePresetName = 'Custom Manual Tweak';
       const slider = document.getElementById(`slider-${traitId}`);
       if (slider) slider.value = next;
       if (isBypassed) toggleBypass();
-      updateTraitReadout(traitId, next);
+      updateTraitReadout(traitId, next, 0);
       updateTonalSummary();
       drawCurve();
     }
@@ -895,37 +1393,24 @@
       portStates[currentPort][traitId] = 0;
       const slider = document.getElementById(`slider-${traitId}`);
       if (slider) slider.value = 0;
-      updateTraitReadout(traitId, 0);
+      updateTraitReadout(traitId, 0, 0);
       updateTonalSummary();
       drawCurve();
     }
 
     function resetSliders() {
+      activePresetName = 'Flat Reset';
+      baseTargetValues = createFlatState();
       portStates[currentPort] = createFlatState();
+      lastCompDeltas = createFlatState();
+      styleIntensityPct = 100;
+      document.getElementById('intensity-slider').value = '100';
+      document.getElementById('intensity-readout').textContent = '100%';
       manualGainDb = 0.0;
       updateManualGainUI();
+      renderPresets();
       syncUIFromState();
-      showToast(`Reset ${currentPort} to Flat Reference`);
-    }
-
-    function applyPreset(index) {
-      const preset = PRESETS[index];
-      // Ensure range can accommodate preset values without unnecessarily jumping to ±100
-      const maxAbs = Math.max(...Object.values(preset.values).map((v) => Math.abs(v)));
-      if (maxAbs > sliderRange) {
-        sliderRange = maxAbs <= 40 ? 40 : (maxAbs <= 50 ? 50 : 100);
-        document.getElementById('range-select').value = String(sliderRange);
-        document.getElementById('range-subtitle').textContent = `-${sliderRange} to +${sliderRange}`;
-        renderSliders();
-      }
-      portStates[currentPort] = { ...preset.values };
-      if (typeof preset.recommendedGain === 'number') {
-        manualGainDb = preset.recommendedGain;
-        updateManualGainUI();
-      }
-      if (isBypassed) toggleBypass();
-      syncUIFromState();
-      showToast(`Loaded "${preset.name}" onto ${currentPort}`);
+      showToast(`Reset ${currentPort} sliders to 0`);
     }
 
     function syncUIFromState() {
@@ -934,70 +1419,112 @@
         const val = state[trait.id] ?? 0;
         const slider = document.getElementById(`slider-${trait.id}`);
         if (slider) slider.value = val;
-        updateTraitReadout(trait.id, val);
+        updateTraitReadout(trait.id, val, lastCompDeltas[trait.id] || 0);
       });
       updateTonalSummary();
       drawCurve();
     }
 
-    function updateTraitReadout(traitId, val) {
+    function updateTraitReadout(traitId, val, compDelta) {
       const el = document.getElementById(`val-${traitId}`);
-      if (!el) return;
-      const formatted = val > 0 ? `+${val}` : `${val}`;
-      el.textContent = formatted;
-      if (val > 0) {
-        el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/40 min-w-[54px] text-center text-gold-400';
-      } else if (val < 0) {
-        el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-vuCyan/15 border border-vuCyan/40 min-w-[54px] text-center text-vuCyan';
-      } else {
-        el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-chassis border border-slate-800 min-w-[54px] text-center text-slate-400';
+      if (el) {
+        const formatted = val > 0 ? `+${val}` : `${val}`;
+        el.textContent = formatted;
+        if (val > 0) {
+          el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/40 min-w-[54px] text-center text-gold-400';
+        } else if (val < 0) {
+          el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-vuCyan/15 border border-vuCyan/40 min-w-[54px] text-center text-vuCyan';
+        } else {
+          el.className = 'font-mono text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg bg-chassis border border-slate-800 min-w-[54px] text-center text-slate-400';
+        }
+      }
+
+      const deltaEl = document.getElementById(`delta-${traitId}`);
+      if (deltaEl) {
+        if (compDelta && Math.abs(compDelta) >= 2 && activePresetName !== 'Custom Manual Tweak' && activePresetName !== 'Flat Reset') {
+          deltaEl.textContent = `Auto ${compDelta > 0 ? '+' : ''}${compDelta}`;
+          deltaEl.classList.remove('hidden');
+        } else {
+          deltaEl.classList.add('hidden');
+        }
       }
     }
 
     /**
-     * 9. TONAL SUMMARY & HEADROOM CHECK
+     * 12. TONAL SUMMARY, FATIGUE RISK & HEADROOM CHECK
      */
+    function getCombinedAcousticState() {
+      const gear = getSelectedGear();
+      const dsp = portStates[currentPort];
+      const combined = {};
+      VOICE_TRAITS.forEach((t) => {
+        combined[t.id] = (gear.native[t.id] || 0) + (isBypassed ? 0 : (dsp[t.id] || 0));
+      });
+      return combined;
+    }
+
     function estimateMaxCurveBoostDb(state) {
       let maxDb = 0;
       const minLog = Math.log10(20);
       const maxLog = Math.log10(20000);
       for (let i = 0; i <= 80; i++) {
         const f = Math.pow(10, minLog + (i / 80) * (maxLog - minLog));
-        const db = evaluateFrequencyGain(f, state, true);
+        const db = evaluateFrequencyGain(f, state);
         if (db > maxDb) maxDb = db;
       }
       return maxDb;
     }
 
     function updateTonalSummary() {
-      const s = portStates[currentPort];
-      const lowScore = s.bassExtension + s.bassTexture + s.temperature + s.thickness;
-      const midScore = s.vocals + s.femaleVocals;
-      const highScore = s.sibilanceLF + s.sibilanceHF + s.instrumentTransients + s.air;
+      const combined = getCombinedAcousticState();
+      const dsp = portStates[currentPort];
 
-      let signature = 'Neutral Reference';
-      const totalActivity = Object.values(s).reduce((acc, v) => acc + Math.abs(v), 0);
+      document.getElementById('active-preset-badge').textContent = activePresetName;
 
-      if (totalActivity >= 10) {
-        if (lowScore > 45 && highScore < -20) signature = 'Warm & Relaxed';
-        else if (lowScore > 45 && highScore > 25) signature = 'V-Shaped / Energetic';
-        else if (midScore > 30) signature = 'Vocal & Mid-Forward';
-        else if (highScore > 35) signature = 'Crisp & Airy';
-        else if (highScore < -35) signature = 'Smooth / Fatigue-Free';
-        else if (lowScore < -30) signature = 'Lean & Analytical';
-        else signature = 'Subtle Custom Polish';
+      const lowScore = combined.bassExtension + combined.bassTexture + combined.temperature + combined.thickness;
+      const midScore = combined.vocals + combined.femaleVocals;
+      const highScore = combined.sibilanceLF + combined.sibilanceHF + combined.instrumentTransients + combined.air;
+
+      let signature = 'Balanced Reference';
+      const totalActivity = Object.values(combined).reduce((acc, v) => acc + Math.abs(v), 0);
+
+      if (totalActivity >= 12) {
+        if (lowScore > 40 && highScore < -15) signature = 'Warm & Velvet';
+        else if (lowScore > 35 && highScore > 20) signature = 'Dynamic & Lively';
+        else if (midScore > 25) signature = 'Vocal & Mid-Forward';
+        else if (highScore > 30) signature = 'Crisp & Airy';
+        else if (highScore < -30) signature = 'Smooth / Fatigue-Free';
+        else if (lowScore < -25) signature = 'Lean & Analytical';
+        else signature = 'Organic Custom Polish';
       }
 
       document.getElementById('signature-badge').textContent = signature;
 
-      // Estimate max curve boost vs current Manual gain setting
-      const estPeakDb = estimateMaxCurveBoostDb(s);
-      const peakEl = document.getElementById('peak-readout');
-      peakEl.textContent = `Est. Peak: +${estPeakDb.toFixed(1)} dB`;
+      // Fatigue Risk Meter (evaluates combined headphone + DSP energy in 7-8.5 kHz & 14-17 kHz)
+      const peak78 = evaluateFrequencyGain(7800, combined);
+      const peak52 = evaluateFrequencyGain(5200, combined);
+      const peak157 = evaluateFrequencyGain(15700, combined);
+      const worstFatigueDb = Math.max(peak78, peak52 * 0.9, peak157 * 0.8);
+
+      const riskBadge = document.getElementById('fatigue-risk-badge');
+      if (worstFatigueDb > 1.8) {
+        riskBadge.textContent = 'Fatigue: High';
+        riskBadge.className = 'text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0';
+      } else if (worstFatigueDb > 0.3) {
+        riskBadge.textContent = 'Fatigue: Moderate';
+        riskBadge.className = 'text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
+      } else {
+        riskBadge.textContent = 'Fatigue: Low';
+        riskBadge.className = 'text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+      }
+
+      // DSP Headroom check
+      const estPeakDb = estimateMaxCurveBoostDb(dsp);
+      document.getElementById('peak-readout').textContent = `DSP Peak: +${estPeakDb.toFixed(1)} dB`;
 
       const warnEl = document.getElementById('headroom-warning');
       if (estPeakDb > Math.abs(manualGainDb) + 0.5) {
-        warnEl.textContent = `Peak (+${estPeakDb.toFixed(1)} dB) exceeds Manual gain (${manualGainDb.toFixed(2)} dB) — tap Auto Safe`;
+        warnEl.textContent = `DSP Peak (+${estPeakDb.toFixed(1)} dB) exceeds Manual gain (${manualGainDb.toFixed(2)} dB) — tap Auto Safe`;
         warnEl.classList.remove('hidden');
       } else {
         warnEl.classList.add('hidden');
@@ -1005,7 +1532,7 @@
     }
 
     /**
-     * 10. REAL-TIME RESPONSIVE FREQUENCY RESPONSE VISUALIZER (CANVAS)
+     * 13. MULTI-LAYER FREQUENCY RESPONSE VISUALIZER (RESPONSIVE CANVAS)
      */
     function setupCanvasResize() {
       const container = document.getElementById('canvas-container');
@@ -1017,12 +1544,7 @@
       drawCurve();
     }
 
-    /**
-     * Computes an estimated dB gain at frequency `f` (Hz) by summing bell curves
-     * corresponding to each of the 10 Voice Style traits (scaled from ±100 to ~±6 dB).
-     */
-    function evaluateFrequencyGain(freqHz, state, ignoreBypass = false) {
-      if (isBypassed && !ignoreBypass) return 0;
+    function evaluateFrequencyGain(freqHz, state) {
       let totalGain = 0;
       const logF = Math.log10(freqHz);
 
@@ -1030,7 +1552,7 @@
         const rawVal = state[trait.id] || 0;
         if (rawVal === 0) return;
 
-        // Convert ±100 scale into approximate ±6.0 dB acoustic influence
+        // Map ±100 slider scale to roughly ±6.0 dB acoustic influence
         const valDb = (rawVal / 100) * 6.0;
         const weight = trait.weight ?? 0.9;
         const logCenter = Math.log10(trait.freq);
@@ -1038,7 +1560,6 @@
         const dist = (logF - logCenter) / spread;
         totalGain += valDb * weight * Math.exp(-0.5 * dist * dist);
 
-        // Temperature also adds a gentle high-frequency tilt opposite to warmth
         if (trait.id === 'temperature') {
           const tilt = ((logF - Math.log10(1000)) / 1.3) * (-valDb * 0.25);
           totalGain += tilt;
@@ -1067,7 +1588,7 @@
       const H = rect.height;
       const padLeft = 38;
       const padRight = 16;
-      const padTop = 20;
+      const padTop = 22;
       const padBottom = 28;
       const plotW = W - padLeft - padRight;
       const plotH = H - padTop - padBottom;
@@ -1079,10 +1600,9 @@
       const freqToX = (f) => padLeft + ((Math.log10(f) - minLog) / (maxLog - minLog)) * plotW;
       const dbToY = (db) => padTop + ((maxDb - db) / (2 * maxDb)) * plotH;
 
-      // Clear background
       ctx.clearRect(0, 0, W, H);
 
-      // Draw subtle vertical frequency grid lines
+      // Vertical frequency grid lines
       const gridFreqs = [
         { f: 20, label: '20' },
         { f: 50, label: '50' },
@@ -1098,7 +1618,6 @@
 
       ctx.font = '10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
-
       gridFreqs.forEach(({ f, label }) => {
         const x = freqToX(f);
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
@@ -1112,7 +1631,7 @@
         ctx.fillText(label, x, H - 9);
       });
 
-      // Draw horizontal dB grid lines
+      // Horizontal dB grid lines
       const dbLines = [-6, -3, 0, 3, 6];
       ctx.textAlign = 'right';
       dbLines.forEach((db) => {
@@ -1130,66 +1649,127 @@
         ctx.fillText(db > 0 ? `+${db}` : `${db}`, padLeft - 7, y + 3);
       });
 
-      // Region labels at top of chart
+      // Region labels
       const regions = [
         { f: 45, text: 'SUB/BASS' },
-        { f: 280, text: 'WARMTH' },
+        { f: 260, text: 'WARMTH' },
         { f: 1400, text: 'MIDS / VOCALS' },
-        { f: 6500, text: 'PRESENCE' },
+        { f: 6200, text: 'PRESENCE' },
         { f: 15000, text: 'AIR' },
       ];
       ctx.textAlign = 'center';
       ctx.font = '9px "Inter", sans-serif';
       ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
-      regions.forEach((r) => {
-        ctx.fillText(r.text, freqToX(r.f), padTop - 6);
-      });
+      regions.forEach((r) => ctx.fillText(r.text, freqToX(r.f), padTop - 7));
 
-      // Compute curve points
-      const state = portStates[currentPort];
+      // Shaded Ear-Guard Sensitivity Zones
+      if (earGuardLevel !== 'off') {
+        const zones = [];
+        if (earGuardZone === '7.8k' || earGuardZone === 'dual') {
+          zones.push({ f1: 7000, f2: 8600, label: '7.8k GUARD' });
+        }
+        if (earGuardZone === '15.7k' || earGuardZone === 'dual') {
+          zones.push({ f1: 14000, f2: 17500, label: '15.7k GUARD' });
+        }
+        zones.forEach((z) => {
+          const x1 = freqToX(z.f1);
+          const x2 = freqToX(z.f2);
+          ctx.fillStyle = earGuardLevel === 'strict' ? 'rgba(52, 211, 153, 0.16)' : 'rgba(52, 211, 153, 0.10)';
+          ctx.fillRect(x1, padTop, x2 - x1, plotH);
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.4)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo((x1 + x2) / 2, padTop);
+          ctx.lineTo((x1 + x2) / 2, H - padBottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#34D399';
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(z.label, (x1 + x2) / 2, H - padBottom - 6);
+        });
+      }
+
+      const gear = getSelectedGear();
+      const dspState = portStates[currentPort];
+      const combinedState = getCombinedAcousticState();
       const steps = Math.max(120, Math.floor(plotW / 2));
-      const points = [];
 
+      // Layer 1: Raw Headphone / Gear Native Signature (Dashed Indigo)
+      ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
         const ratio = i / steps;
         const f = Math.pow(10, minLog + ratio * (maxLog - minLog));
-        const db = evaluateFrequencyGain(f, state);
-        points.push({ x: padLeft + ratio * plotW, y: dbToY(db) });
+        const db = evaluateFrequencyGain(f, gear.native);
+        const x = padLeft + ratio * plotW;
+        const y = dbToY(db);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.72)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Layer 2: Eversolo Voice Style DSP Curve (Subtle Cyan)
+      if (!isBypassed) {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const ratio = i / steps;
+          const f = Math.pow(10, minLog + ratio * (maxLog - minLog));
+          const db = evaluateFrequencyGain(f, dspState);
+          const x = padLeft + ratio * plotW;
+          const y = dbToY(db);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
 
-      // Draw translucent gradient fill under/over 0 dB line
+      // Layer 3: Final Resulting Sound on Selected Gear (Glowing Gold -> Emerald)
+      const resultPoints = [];
+      for (let i = 0; i <= steps; i++) {
+        const ratio = i / steps;
+        const f = Math.pow(10, minLog + ratio * (maxLog - minLog));
+        const db = evaluateFrequencyGain(f, combinedState);
+        resultPoints.push({ x: padLeft + ratio * plotW, y: dbToY(db) });
+      }
+
       const zeroY = dbToY(0);
       const fillGrad = ctx.createLinearGradient(0, padTop, 0, H - padBottom);
       if (isBypassed) {
-        fillGrad.addColorStop(0, 'rgba(148, 163, 184, 0.12)');
-        fillGrad.addColorStop(1, 'rgba(148, 163, 184, 0.02)');
+        fillGrad.addColorStop(0, 'rgba(129, 140, 248, 0.14)');
+        fillGrad.addColorStop(1, 'rgba(129, 140, 248, 0.02)');
       } else {
-        fillGrad.addColorStop(0, 'rgba(245, 185, 66, 0.28)');
-        fillGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
-        fillGrad.addColorStop(1, 'rgba(56, 189, 248, 0.22)');
+        fillGrad.addColorStop(0, 'rgba(245, 185, 66, 0.25)');
+        fillGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.08)');
+        fillGrad.addColorStop(1, 'rgba(52, 211, 153, 0.20)');
       }
 
       ctx.beginPath();
-      ctx.moveTo(points[0].x, zeroY);
-      points.forEach((p) => ctx.lineTo(p.x, p.y));
-      ctx.lineTo(points[points.length - 1].x, zeroY);
+      ctx.moveTo(resultPoints[0].x, zeroY);
+      resultPoints.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(resultPoints[resultPoints.length - 1].x, zeroY);
       ctx.closePath();
       ctx.fillStyle = fillGrad;
       ctx.fill();
 
-      // Draw glowing main response curve
       const strokeGrad = ctx.createLinearGradient(padLeft, 0, W - padRight, 0);
       if (isBypassed) {
-        strokeGrad.addColorStop(0, '#64748B');
-        strokeGrad.addColorStop(1, '#64748B');
+        strokeGrad.addColorStop(0, '#818CF8');
+        strokeGrad.addColorStop(1, '#818CF8');
       } else {
         strokeGrad.addColorStop(0, '#F5B942');
-        strokeGrad.addColorStop(0.55, '#38BDF8');
+        strokeGrad.addColorStop(0.6, '#38BDF8');
         strokeGrad.addColorStop(1, '#34D399');
       }
 
       ctx.beginPath();
-      points.forEach((p, idx) => {
+      resultPoints.forEach((p, idx) => {
         if (idx === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       });
@@ -1202,163 +1782,7 @@
     }
 
     /**
-     * 11. SAVE / LOAD / DELETE PROFILES
-     */
-    function openSaveModal() {
-      document.getElementById('modal-port-summary').textContent = `${currentPort} • ${dspMode} • ${manualGainDb.toFixed(2)} dB`;
-      document.getElementById('profile-name-input').value = '';
-      document.getElementById('profile-notes-input').value = '';
-      document.getElementById('save-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('profile-name-input').focus(), 50);
-    }
-
-    function closeSaveModal() {
-      document.getElementById('save-modal').classList.add('hidden');
-    }
-
-    function confirmSaveProfile() {
-      const nameInput = document.getElementById('profile-name-input');
-      const notesInput = document.getElementById('profile-notes-input');
-      const name = nameInput.value.trim();
-
-      if (!name) {
-        nameInput.classList.add('border-red-500');
-        showToast('Please enter a name for your profile.');
-        return;
-      }
-      nameInput.classList.remove('border-red-500');
-
-      const newProfile = {
-        id: 'prof_' + Date.now(),
-        name,
-        notes: notesInput.value.trim(),
-        port: currentPort,
-        dspMode,
-        range: sliderRange,
-        manualGainDb,
-        signature: document.getElementById('signature-badge').textContent,
-        values: { ...portStates[currentPort] },
-        createdAt: new Date().toLocaleDateString(),
-      };
-
-      savedProfiles.unshift(newProfile);
-      persistSavedProfiles();
-      closeSaveModal();
-      showToast(`Saved "${name}" to library`);
-    }
-
-    function updateSavedBadge() {
-      document.getElementById('saved-count-badge').textContent = savedProfiles.length;
-    }
-
-    function renderSavedProfiles() {
-      const grid = document.getElementById('saved-profiles-grid');
-      const filterPort = document.getElementById('filter-port').value;
-      const filtered = filterPort === 'ALL'
-        ? savedProfiles
-        : savedProfiles.filter((p) => p.port === filterPort);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-chassis border border-dashed border-slate-700 rounded-2xl p-10 text-center space-y-2">
-            <p class="text-sm font-medium text-slate-300">No saved profiles yet${filterPort !== 'ALL' ? ` for ${filterPort}` : ''}.</p>
-            <p class="text-xs text-slate-500">Dial in a sound in the Profile Studio and click "Save Profile" to build your personal collection.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = '';
-      filtered.forEach((prof) => {
-        // Show top non-zero highlights
-        const activeTraits = VOICE_TRAITS
-          .filter((t) => (prof.values[t.id] || 0) !== 0)
-          .slice(0, 5)
-          .map((t) => {
-            const v = prof.values[t.id];
-            const sign = v > 0 ? `+${v}` : `${v}`;
-            const cls = v > 0 ? 'text-gold-400 bg-gold-500/10 border-gold-500/30' : 'text-vuCyan bg-vuCyan/10 border-vuCyan/30';
-            return `<span class="text-[10px] font-mono px-2 py-0.5 rounded-md border ${cls}">${t.name} ${sign}</span>`;
-          })
-          .join('');
-
-        const isConfirming = pendingDeleteId === prof.id;
-        const gainStr = typeof prof.manualGainDb === 'number' ? `${prof.manualGainDb.toFixed(2)} dB` : '-3.00 dB';
-
-        const card = document.createElement('div');
-        card.className = 'bg-chassis border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-slate-700 transition-all';
-        card.innerHTML = `
-          <div class="space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-semibold text-white">${escapeHtml(prof.name)}</h3>
-                <div class="text-[11px] text-slate-400 font-mono mt-0.5">${escapeHtml(prof.port)} &bull; ${escapeHtml(prof.dspMode)} &bull; ${gainStr}</div>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">${escapeHtml(prof.signature || 'Custom')}</span>
-            </div>
-            ${prof.notes ? `<p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(prof.notes)}</p>` : ''}
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${activeTraits || '<span class="text-[11px] text-slate-500">All traits flat (0)</span>'}
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
-            <button onclick="loadSavedProfile('${prof.id}')" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/30 transition-all">
-              Load in Studio
-            </button>
-            <button onclick="copySavedProfile('${prof.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-panel hover:bg-slate-800 text-slate-300 border border-slate-700 transition-all">
-              Copy
-            </button>
-            ${
-              isConfirming
-                ? `<button onclick="deleteSavedProfile('${prof.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/40">Confirm?</button>`
-                : `<button onclick="requestDeleteProfile('${prof.id}')" class="px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-red-400 bg-panel border border-slate-800 transition-all" title="Delete Profile">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                  </button>`
-            }
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function loadSavedProfile(id) {
-      const prof = savedProfiles.find((p) => p.id === id);
-      if (!prof) return;
-      if (prof.range && prof.range !== sliderRange) {
-        sliderRange = prof.range;
-        document.getElementById('range-select').value = String(sliderRange);
-        document.getElementById('range-subtitle').textContent = `-${sliderRange} to +${sliderRange}`;
-        renderSliders();
-      }
-      if (typeof prof.manualGainDb === 'number') {
-        manualGainDb = prof.manualGainDb;
-        updateManualGainUI();
-      }
-      currentPort = prof.port;
-      selectOutputPort(prof.port);
-      setDspMode(prof.dspMode || 'Compatible');
-      portStates[currentPort] = { ...prof.values };
-      if (isBypassed) toggleBypass();
-      syncUIFromState();
-      switchTab('studio');
-      showToast(`Loaded "${prof.name}"`);
-    }
-
-    function requestDeleteProfile(id) {
-      pendingDeleteId = id;
-      renderSavedProfiles();
-    }
-
-    function deleteSavedProfile(id) {
-      savedProfiles = savedProfiles.filter((p) => p.id !== id);
-      pendingDeleteId = null;
-      persistSavedProfiles();
-      renderSavedProfiles();
-      showToast('Profile deleted');
-    }
-
-    /**
-     * 12. INTERACTIVE TROUBLESHOOTER
+     * 14. INTERACTIVE TROUBLESHOOTER
      */
     function renderTroubleshooter() {
       const container = document.getElementById('troubleshooter-buttons');
@@ -1403,87 +1827,23 @@
 
       const applyBtn = document.getElementById('ts-apply-btn');
       applyBtn.onclick = () => {
-        const maxAbs = Math.max(...Object.values(item.values).map((v) => Math.abs(v)));
-        if (maxAbs > sliderRange) {
-          sliderRange = maxAbs <= 40 ? 40 : (maxAbs <= 50 ? 50 : 100);
-          document.getElementById('range-select').value = String(sliderRange);
-          document.getElementById('range-subtitle').textContent = `-${sliderRange} to +${sliderRange}`;
-          renderSliders();
-        }
-        portStates[currentPort] = { ...item.values };
+        activePresetName = item.title;
+        baseTargetValues = { ...item.values };
+        styleIntensityPct = 100;
+        document.getElementById('intensity-slider').value = '100';
+        document.getElementById('intensity-readout').textContent = '100%';
         if (isBypassed) toggleBypass();
-        syncUIFromState();
-        autoSetManualGain();
+        renderPresets();
+        recomputeFromLayers(true);
         switchTab('studio');
-        showToast(`Applied "${item.title}" to ${currentPort}`);
+        showToast(`Applied "${item.title}" for ${getSelectedGear().name.split(' (')[0]}`);
       };
 
       document.getElementById('troubleshooter-result').classList.remove('hidden');
     }
 
     /**
-     * 13. CLIPBOARD HELPER (Uses execCommand for iFrame compatibility)
-     */
-    function formatProfileForClipboard(name, port, mode, values, rangeVal = sliderRange, gainVal = manualGainDb) {
-      const lines = [
-        `Eversolo Voice Style Profile: ${name}`,
-        `Output: ${port} | Mode: ${mode} | Range: ±${rangeVal} | Manual gain: ${gainVal.toFixed(2)} dB`,
-        `----------------------------------------`,
-      ];
-      VOICE_TRAITS.forEach((t) => {
-        const v = values[t.id] || 0;
-        const formatted = v > 0 ? `+${v}` : `${v}`;
-        lines.push(`${t.name}: ${formatted}`);
-      });
-      return lines.join('\n');
-    }
-
-    function copyTextToClipboard(text) {
-      try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        const success = document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast(success ? 'Copied Voice Style values to clipboard' : 'Copy failed — try manually selecting');
-      } catch (err) {
-        console.error('Clipboard copy failed:', err);
-        showToast('Could not copy to clipboard');
-      }
-    }
-
-    function copyCurrentProfile() {
-      const text = formatProfileForClipboard(
-        document.getElementById('signature-badge').textContent,
-        currentPort,
-        dspMode,
-        portStates[currentPort],
-        sliderRange,
-        manualGainDb
-      );
-      copyTextToClipboard(text);
-    }
-
-    function copySavedProfile(id) {
-      const prof = savedProfiles.find((p) => p.id === id);
-      if (!prof) return;
-      const text = formatProfileForClipboard(
-        prof.name,
-        prof.port,
-        prof.dspMode,
-        prof.values,
-        prof.range || 40,
-        typeof prof.manualGainDb === 'number' ? prof.manualGainDb : -3.0
-      );
-      copyTextToClipboard(text);
-    }
-
-    /**
-     * 14. UI UTILITIES
+     * 15. UI UTILITIES
      */
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1492,19 +1852,9 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
+      }, 2600);
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // Boot application on DOM ready
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
