@@ -502,96 +502,7 @@
   <!-- ========================================================= -->
   <script>
     /**
-     * 1. DATA DEFINITIONS: The Exact 10 Eversolo Voice Style Traits (from hardware UI)
-     * Ordered left-to-right, top-to-bottom exactly as displayed on the Eversolo screen.
-     */
-    const VOICE_TRAITS = [
-      {
-        id: 'temperature',
-        name: 'Temperature',
-        desc: 'Overall tonal warmth (+) vs. crisp coolness (-) tilt',
-        freq: 280,
-        q: 0.75,
-        weight: 0.85,
-        color: '#FB923C',
-      },
-      {
-        id: 'femaleVocals',
-        name: 'Female vocals',
-        desc: 'Upper-midrange presence & vocal shimmer (2.5–4 kHz)',
-        freq: 3100,
-        q: 1.3,
-        color: '#38BDF8',
-      },
-      {
-        id: 'bassExtension',
-        name: 'Bass extension',
-        desc: 'Deep sub-bass reach, weight & rumble (30–70 Hz)',
-        freq: 48,
-        q: 0.95,
-        color: '#F5B942',
-      },
-      {
-        id: 'bassTexture',
-        name: 'Bass texture',
-        desc: 'Mid-bass punch, kick-drum grip & definition (80–160 Hz)',
-        freq: 115,
-        q: 1.2,
-        color: '#F59E0B',
-      },
-      {
-        id: 'thickness',
-        name: 'Thickness',
-        desc: 'Lower-mid body for guitars, pianos & baritones (200–450 Hz)',
-        freq: 320,
-        q: 1.05,
-        color: '#FBBF24',
-      },
-      {
-        id: 'vocals',
-        name: 'Vocals',
-        desc: 'Core lead vocal focus & intelligibility (1–2.2 kHz)',
-        freq: 1600,
-        q: 1.15,
-        color: '#60A5FA',
-      },
-      {
-        id: 'sibilanceLF',
-        name: 'Sibilance LF',
-        desc: 'Lower presence bite & guitar glare; cut to smooth (4.5–6.5 kHz)',
-        freq: 5400,
-        q: 1.6,
-        color: '#818CF8',
-      },
-      {
-        id: 'sibilanceHF',
-        name: 'Sibilance HF',
-        desc: 'Sharp "S/T" vocal consonants & splashy cymbals (7–9.5 kHz)',
-        freq: 8200,
-        q: 1.7,
-        color: '#A78BFA',
-      },
-      {
-        id: 'instrumentTransients',
-        name: 'Instrument transients',
-        desc: 'Leading-edge attack, drum snap & string pluck (3.5–6 kHz)',
-        freq: 4200,
-        q: 1.25,
-        weight: 0.75,
-        color: '#2DD4BF',
-      },
-      {
-        id: 'air',
-        name: 'Air',
-        desc: 'Ultra-high openness, sheen & room ambience (12–18 kHz)',
-        freq: 14500,
-        q: 0.95,
-        color: '#34D399',
-      },
-    ];
-
-    /**
-     * 2. CURATED AUDIOPHILE PRESETS (Calibrated to Eversolo ±100 scale)
+     * 2. CURATED AUDIOPHILE PRESETS (Calibrated to ±40 Sweet Spot Max)
      */
     const PRESETS = [
       {
@@ -602,6 +513,13 @@
         values: { temperature: 0, femaleVocals: 0, bassExtension: 0, bassTexture: 0, thickness: 0, vocals: 0, sibilanceLF: 0, sibilanceHF: 0, instrumentTransients: 0, air: 0 },
       },
       {
+        name: 'Dewdrop Acoustic & Live Drums',
+        tag: 'Organic',
+        desc: 'Real wooden body, tactile drumhead bloom, crisp pluck attack, and shimmering dewdrop decay without glare.',
+        recommendedGain: -3.5,
+        values: { temperature: 16, femaleVocals: 10, bassExtension: 12, bassTexture: 18, thickness: 14, vocals: 8, sibilanceLF: -12, sibilanceHF: -14, instrumentTransients: 24, air: 32 },
+      },
+      {
         name: 'Metal & Heavy Rock Grip',
         tag: 'Punchy',
         desc: 'Tightens double-kick drums, thickens distorted guitars, and tames harsh cymbals.',
@@ -609,11 +527,46 @@
         values: { temperature: 10, femaleVocals: 0, bassExtension: 15, bassTexture: 25, thickness: 20, vocals: 10, sibilanceLF: -15, sibilanceHF: -20, instrumentTransients: 20, air: 10 },
       },
       {
+        name: 'Vinyl & Jazz Club Bloom',
+        tag: 'Velvet',
+        desc: 'Intimate upright bass resonance, rich brass & piano weight, and silky cymbals.',
+        recommendedGain: -3.5,
+        values: { temperature: 26, femaleVocals: 8, bassExtension: 14, bassTexture: 12, thickness: 22, vocals: 14, sibilanceLF: -18, sibilanceHF: -22, instrumentTransients: 6, air: 14 },
+      },
+      {
+        name: 'Holographic Live Stage',
+        tag: 'Spacious',
+        desc: 'Opens up concert hall depth, crisp micro-detail, and wide stereo ambience.',
+        recommendedGain: -3.0,
+        values: { temperature: -4, femaleVocals: 12, bassExtension: 16, bassTexture: 14, thickness: -6, vocals: 6, sibilanceLF: -6, sibilanceHF: -8, instrumentTransients: 22, air: 34 },
+      },
+      {
+        name: 'Classic 70s Rock & Crunch',
+        tag: 'Vintage',
+        desc: 'Fills out lean vintage masters with meaty guitar mids and snappy analog drums.',
+        recommendedGain: -3.5,
+        values: { temperature: 18, femaleVocals: 6, bassExtension: 12, bassTexture: 20, thickness: 24, vocals: 16, sibilanceLF: -14, sibilanceHF: -18, instrumentTransients: 14, air: 8 },
+      },
+      {
         name: 'Warm Analog Tube',
         tag: 'Lush',
         desc: 'Rich temperature and lower-mid body with relaxed upper treble for long sessions.',
         recommendedGain: -3.5,
         values: { temperature: 30, femaleVocals: 5, bassExtension: 15, bassTexture: 10, thickness: 25, vocals: 10, sibilanceLF: -15, sibilanceHF: -25, instrumentTransients: -10, air: 5 },
+      },
+      {
+        name: 'Deep Sub & Electronic Groove',
+        tag: 'Sub-Bass',
+        desc: 'Subterranean low-end reach with tight synth transients and clean mids.',
+        recommendedGain: -4.0,
+        values: { temperature: 6, femaleVocals: 4, bassExtension: 34, bassTexture: 22, thickness: -4, vocals: 0, sibilanceLF: -10, sibilanceHF: -8, instrumentTransients: 18, air: 20 },
+      },
+      {
+        name: 'Orchestral & Cinema Scale',
+        tag: 'Grand',
+        desc: 'Sweeping low-end weight, lush string section body, and airy concert hall decay.',
+        recommendedGain: -3.5,
+        values: { temperature: 12, femaleVocals: 14, bassExtension: 24, bassTexture: 10, thickness: 16, vocals: 4, sibilanceLF: -8, sibilanceHF: -10, instrumentTransients: 16, air: 28 },
       },
       {
         name: 'Late-Night Low Volume',
@@ -628,6 +581,13 @@
         desc: 'Spotlights singers, acoustic guitar plucks, and airy studio decay.',
         recommendedGain: -3.0,
         values: { temperature: 10, femaleVocals: 25, bassExtension: -5, bassTexture: 10, thickness: 10, vocals: 25, sibilanceLF: -10, sibilanceHF: -15, instrumentTransients: 15, air: 25 },
+      },
+      {
+        name: 'Analytical Studio Detail',
+        tag: 'Crisp',
+        desc: 'Trims lower-mid bloom for ultra-tight bass, fast attack, and revealing clarity.',
+        recommendedGain: -2.5,
+        values: { temperature: -12, femaleVocals: 10, bassExtension: 6, bassTexture: 18, thickness: -16, vocals: 8, sibilanceLF: -4, sibilanceHF: -6, instrumentTransients: 20, air: 18 },
       },
       {
         name: 'Tame Bright / Hot Masters',
